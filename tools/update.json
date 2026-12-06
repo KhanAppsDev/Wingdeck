@@ -1,4 +1,4 @@
 {
-  "version": 12,
-  "notes": "WingBrowser: a real open-source browser (EinkBro) with a control deck on the small screen. New button: Install / open WingBrowser."
+  "version": 13,
+  "notes": "WingMTG (Scryfall cards + your Moxfield deck, with Deck / Find / Life on the small screen), WingReddit, and proper icons for each app."
 }

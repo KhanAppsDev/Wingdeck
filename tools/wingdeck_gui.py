@@ -38,7 +38,9 @@ ACTIONS = [
     ]),
     ("APPS", [
         ("Open WingCalc on phone", "calc", "The calculator: keys move between screens as you turn the phone"),
+        ("Open WingMTG on phone", "mtg", "Magic: card on the big screen, deck / search / life on the small one"),
         ("Install / open WingBrowser", "browser", "Open-source browser with a control deck on the small screen"),
+        ("Install / open WingReddit", "reddit", "Open-source Reddit app (RedReader)"),
     ]),
     ("PHONE", [
         ("Status", "status", "What's installed, built and on the phone"),
@@ -67,7 +69,7 @@ class App:
         self.q: "queue.Queue[tuple]" = queue.Queue()
         self.action_buttons = []
         root.title("WingDeck")
-        root.geometry("1180x760")
+        root.geometry("1180x820")
         root.minsize(900, 600)
         root.configure(bg=BG)
 

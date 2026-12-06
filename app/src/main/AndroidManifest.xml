@@ -3,12 +3,15 @@
 
     <!-- Needed on Android 11+ to list launchable apps. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- WingMTG looks cards up on Scryfall. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Second-screen test: overlay fallback + its required foreground notification. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
         android:label="WingDeck"
+        android:icon="@drawable/ic_wingdeck"
         android:allowBackup="false"
         android:supportsRtl="true"
         android:theme="@style/WingDeckTheme">
@@ -46,8 +49,26 @@
             android:name=".calc.CalculatorActivity"
             android:exported="true"
             android:label="WingCalc"
+            android:icon="@drawable/ic_wingcalc"
             android:theme="@style/WingDeckSolid"
             android:taskAffinity="com.wingdeck.calc"
+            android:screenOrientation="unspecified"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- WingMTG: Scryfall + Moxfield deck companion. -->
+        <activity
+            android:name=".mtg.MtgActivity"
+            android:exported="true"
+            android:label="WingMTG"
+            android:icon="@drawable/ic_wingmtg"
+            android:theme="@style/WingDeckSolid"
+            android:taskAffinity="com.wingdeck.mtg"
+            android:windowSoftInputMode="adjustPan|stateHidden"
             android:screenOrientation="unspecified"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density">
             <intent-filter>

@@ -37,12 +37,19 @@
       ]
     },
     {
+      "name": "WingMTG",
+      "items": [
+        {"title": "Card viewer + Deck / Find / Life panel (try it and send notes)", "status": "active"},
+        {"title": "Opening-hand and draw simulator, card scanning, saved decks", "status": "later"}
+      ]
+    },
+    {
       "name": "Later apps",
       "items": [
         {"title": "GBA emulator (Lemuroid fork)", "status": "later"},
         {"title": "WingBrowser (EinkBro fork): small-screen control deck (try it and send notes)", "status": "active"},
         {"title": "YouTube (PipePipe fork): small-screen player controls", "status": "next"},
-        {"title": "Reddit (RedReader fork)", "status": "later"},
+        {"title": "WingReddit (RedReader fork): installs from GitHub; small-screen panel next", "status": "active"},
         {"title": "Notes", "status": "later"}
       ]
     }

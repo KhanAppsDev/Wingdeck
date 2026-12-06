@@ -879,7 +879,7 @@ def cmd_probe(a):
 UPDATE_INFO = ROOT / "tools" / "update.json"
 UPDATE_SOURCE = ROOT / "tools" / "update-source.json"   # {"github": "owner/repo", "branch": "main"}
 # Never overwritten by an update: your machine's settings, logs, results and build output.
-PROTECTED = ("local.properties", "tools/.browser-sha", "tools/logs/", "tools/update-source.json", "tools/test-results.json",
+PROTECTED = ("local.properties", "tools/.browser-sha", "tools/.reddit-sha", "tools/logs/", "tools/update-source.json", "tools/test-results.json",
              "tools/probe-report.json", "tools/.build-stamp.json", "tools/.seen-update", "app/build/",
              ".gradle/", "build/")
 
@@ -1092,6 +1092,49 @@ def cmd_browser(_):
     print("  It's open on the phone. Swivel the phone open: the small screen becomes the control deck")
     print("  (back, forward, tabs, paging, reader mode, text size, bookmarks). Close it and the deck goes away.")
 
+def cmd_mtg(_):
+    head("WINGMTG · Magic card and deck companion")
+    ensure_app(False, set_home=False)
+    shell("am", "start", "-n", f"{PKG}/.mtg.MtgActivity", check=False)
+    print("  Big screen: the card (art, rules text, price, rulings). Small screen: Deck / Find / Life tabs.")
+    print("  To load a deck: on Moxfield open the deck → More → Export → copy the text, then tap Import deck.")
+
+REDDIT_PKG = "org.quantumbadger.redreader.wing"
+REDDIT_BASE = "https://raw.githubusercontent.com/KhanAppsDev/Wingdeck/reddit-apk/"
+
+def install_from_github(title, base, apk_name, pkg, stamp_name):
+    """Download an app GitHub built for us and install it, skipping if the phone already has it."""
+    import urllib.request, tempfile
+    try:
+        latest = urllib.request.urlopen(base + "sha.txt", timeout=20).read().decode().strip()
+    except Exception as e:
+        fail(f"{title} isn't available from GitHub yet ({e.__class__.__name__}).")
+        return False
+    stamp = ROOT / "tools" / stamp_name
+    have = stamp.read_text().strip() if stamp.exists() else ""
+    on_phone = f"package:{pkg}" in shell("pm", "list", "packages", pkg, check=False)
+    if on_phone and have == latest:
+        ok(f"Phone already has the latest {title} ({latest}).")
+    else:
+        print(f"  Downloading {title} {latest}…")
+        apk = Path(tempfile.gettempdir()) / apk_name
+        with urllib.request.urlopen(base + apk_name, timeout=180) as r:
+            apk.write_bytes(r.read())
+        print("  Installing… (if the phone shows a Play Protect prompt, tap Install)")
+        out = run([ADB, "install", "-r", str(apk)], check=False)
+        if "Success" not in out:
+            fail("Install failed:\n" + out)
+            return False
+        stamp.write_text(latest)
+        ok(f"Installed {title}")
+    shell("monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    return True
+
+def cmd_reddit(_):
+    head("WINGREDDIT · open-source Reddit app (RedReader)")
+    if install_from_github("WingReddit", REDDIT_BASE, "wingreddit.apk", REDDIT_PKG, ".reddit-sha"):
+        print("  It's open on the phone. This is the plain app for now; the small-screen panel comes next.")
+
 def cmd_progress(_):
     head("PROJECT PROGRESS")
     f = None
@@ -1252,6 +1295,8 @@ def main():
     sub.add_parser("coach", help="guided on-phone test").set_defaults(fn=cmd_coach)
     sub.add_parser("calc", help="open WingCalc on the phone").set_defaults(fn=cmd_calc)
     sub.add_parser("browser", help="install/open WingBrowser").set_defaults(fn=cmd_browser)
+    sub.add_parser("mtg", help="open WingMTG").set_defaults(fn=cmd_mtg)
+    sub.add_parser("reddit", help="install/open WingReddit").set_defaults(fn=cmd_reddit)
     sub.add_parser("progress", help="overall project progress").set_defaults(fn=cmd_progress)
     sub.add_parser("report", help="copy a report for Claude").set_defaults(fn=cmd_report)
     p = sub.add_parser("calibrate")

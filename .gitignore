@@ -11,4 +11,5 @@ tools/probe-report.json
 tools/.build-stamp.json
 tools/.seen-update
 tools/.browser-sha
+tools/.reddit-sha
 tools/update-source.json
