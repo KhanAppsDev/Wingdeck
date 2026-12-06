@@ -1,0 +1,207 @@
+
+Welcome to Gradle 8.14.5!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.5/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+Configuration on demand is an incubating feature.
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug
+
+> Configure project :adblock-client
+Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
+License for package NDK (Side by side) 27.0.12077973 accepted.
+Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+"Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+
+> Task :adblock-client:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ad-filter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :adblock-client:preBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ad-filter:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :adblock-client:preDebugBuild UP-TO-DATE
+> Task :ad-filter:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :ad-filter:generateDebugResValues FROM-CACHE
+> Task :ad-filter:processDebugNavigationResources FROM-CACHE
+> Task :ad-filter:generateDebugBuildConfig FROM-CACHE
+> Task :adblock-client:generateDebugResValues FROM-CACHE
+> Task :adblock-client:generateDebugResources FROM-CACHE
+> Task :adblock-client:processDebugNavigationResources FROM-CACHE
+> Task :ad-filter:generateDebugResources FROM-CACHE
+> Task :adblock-client:javaPreCompileDebug FROM-CACHE
+> Task :ad-filter:javaPreCompileDebug FROM-CACHE
+> Task :adblock-client:packageDebugResources FROM-CACHE
+> Task :ad-filter:packageDebugResources FROM-CACHE
+> Task :app:generateDebugBuildConfig
+> Task :ad-filter:compileDebugLibraryResources FROM-CACHE
+> Task :adblock-client:compileDebugLibraryResources FROM-CACHE
+> Task :adblock-client:writeDebugAarMetadata
+> Task :ad-filter:writeDebugAarMetadata
+> Task :ad-filter:parseDebugLocalResources FROM-CACHE
+> Task :adblock-client:parseDebugLocalResources FROM-CACHE
+> Task :ad-filter:generateDebugRFile FROM-CACHE
+> Task :adblock-client:generateDebugRFile FROM-CACHE
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:processDebugNavigationResources
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:checkDebugAarMetadata
+> Task :ad-filter:extractDeepLinksDebug FROM-CACHE
+> Task :ad-filter:processDebugManifest FROM-CACHE
+> Task :adblock-client:extractDeepLinksDebug FROM-CACHE
+> Task :adblock-client:compileDebugKotlin FROM-CACHE
+> Task :adblock-client:compileDebugJavaWithJavac NO-SOURCE
+> Task :adblock-client:processDebugManifest FROM-CACHE
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :adblock-client:bundleLibCompileToJarDebug
+> Task :ad-filter:compileDebugKotlin FROM-CACHE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :ad-filter:mergeDebugShaders
+> Task :ad-filter:compileDebugShaders NO-SOURCE
+> Task :ad-filter:generateDebugAssets UP-TO-DATE
+> Task :ad-filter:mergeDebugAssets
+> Task :adblock-client:mergeDebugShaders
+> Task :adblock-client:compileDebugShaders NO-SOURCE
+> Task :adblock-client:generateDebugAssets UP-TO-DATE
+> Task :adblock-client:mergeDebugAssets
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :adblock-client:bundleLibRuntimeToJarDebug
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :ad-filter:processDebugJavaRes
+> Task :adblock-client:processDebugJavaRes
+> Task :app:packageDebugResources
+> Task :app:checkDebugDuplicateClasses
+> Task :app:parseDebugLocalResources
+> Task :adblock-client:bundleLibRuntimeToDirDebug
+> Task :ad-filter:mergeDebugJniLibFolders
+> Task :ad-filter:mergeDebugNativeLibs NO-SOURCE
+> Task :ad-filter:copyDebugJniLibsProjectOnly
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeDebugResources
+
+> Task :adblock-client:configureCMakeDebug[arm64-v8a]
+Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+License for package CMake 3.22.1 accepted.
+Preparing "Install CMake 3.22.1 v.3.22.1".
+"Install CMake 3.22.1 v.3.22.1" ready.
+Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+
+> Task :adblock-client:configureCMakeDebug[armeabi-v7a]
+> Task :ad-filter:compileDebugJavaWithJavac
+> Task :ad-filter:bundleLibCompileToJarDebug
+> Task :app:processDebugResources
+> Task :ad-filter:bundleLibRuntimeToJarDebug
+
+> Task :adblock-client:buildCMakeDebug[arm64-v8a]
+C/C++: ninja: Entering directory `/home/runner/work/Wingdeck/Wingdeck/adblock-client/.cxx/Debug/5v4n4p6n/arm64-v8a'
+C/C++: /home/runner/work/Wingdeck/Wingdeck/adblock-client/src/main/cpp/third-party/ad-block/ad_block_client.cc:52:41: warning: ISO C++11 does not allow conversion from string literal to 'char *' [-Wwritable-strings]
+C/C++:    52 | static char *rule_definition_fallback = "-";
+C/C++:       |                                         ^
+C/C++: 1 warning generated.
+
+> Task :adblock-client:buildCMakeDebug[armeabi-v7a]
+C/C++: ninja: Entering directory `/home/runner/work/Wingdeck/Wingdeck/adblock-client/.cxx/Debug/5v4n4p6n/armeabi-v7a'
+C/C++: /home/runner/work/Wingdeck/Wingdeck/adblock-client/src/main/cpp/third-party/ad-block/ad_block_client.cc:52:41: warning: ISO C++11 does not allow conversion from string literal to 'char *' [-Wwritable-strings]
+C/C++:    52 | static char *rule_definition_fallback = "-";
+C/C++:       |                                         ^
+C/C++: 1 warning generated.
+
+> Task :ad-filter:bundleLibRuntimeToDirDebug
+> Task :adblock-client:configureCMakeDebug[x86]
+
+> Task :adblock-client:buildCMakeDebug[x86]
+C/C++: ninja: Entering directory `/home/runner/work/Wingdeck/Wingdeck/adblock-client/.cxx/Debug/5v4n4p6n/x86'
+C/C++: /home/runner/work/Wingdeck/Wingdeck/adblock-client/src/main/cpp/third-party/ad-block/ad_block_client.cc:52:41: warning: ISO C++11 does not allow conversion from string literal to 'char *' [-Wwritable-strings]
+C/C++:    52 | static char *rule_definition_fallback = "-";
+C/C++:       |                                         ^
+C/C++: 1 warning generated.
+
+> Task :adblock-client:mergeDebugJniLibFolders
+> Task :adblock-client:configureCMakeDebug[x86_64]
+
+> Task :adblock-client:buildCMakeDebug[x86_64]
+C/C++: ninja: Entering directory `/home/runner/work/Wingdeck/Wingdeck/adblock-client/.cxx/Debug/5v4n4p6n/x86_64'
+C/C++: /home/runner/work/Wingdeck/Wingdeck/adblock-client/src/main/cpp/third-party/ad-block/ad_block_client.cc:52:41: warning: ISO C++11 does not allow conversion from string literal to 'char *' [-Wwritable-strings]
+C/C++:    52 | static char *rule_definition_fallback = "-";
+C/C++:       |                                         ^
+C/C++: 1 warning generated.
+
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :adblock-client:mergeDebugNativeLibs
+> Task :app:writeDebugSigningConfigVersions
+> Task :adblock-client:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/BrowserActivity.kt:617:28 The corresponding parameter in the supertype 'BrowserController' is named 'albumController'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/BrowserActivity.kt:619:64 The corresponding parameter in the supertype 'BrowserController' is named 'showHomePage'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/BrowserActivity.kt:1046:22 'static field TRIM_MEMORY_MODERATE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/ToolbarConfigActivity.kt:137:20 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/delegates/InputBarDelegate.kt:119:33 'fun setDecorFitsSystemWindows(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/activity/delegates/TaskMenuDelegate.kt:125:25 Redundant creation of Json format. Creating instances for each usage can be slow.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/data/remote/OpenAiRepository.kt:865:48 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/preference/AiConfig.kt:225:9 Redundant creation of Json format. Creating instances for each usage can be slow.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/preference/TtsConfig.kt:16:17 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/service/TtsNotificationManager.kt:116:17 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/service/TtsNotificationManager.kt:122:17 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/service/TtsNotificationManager.kt:130:13 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/service/TtsNotificationManager.kt:133:13 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/service/TtsNotificationManager.kt:155:38 This extension is shadowed by a member: 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' defined in 'android/app/Notification.Builder'.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/unit/EinkImageCache.kt:96:46 'static field TRIM_MEMORY_RUNNING_CRITICAL: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/unit/EinkImageCache.kt:97:42 'static field TRIM_MEMORY_RUNNING_LOW: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/unit/LocaleManager.kt:23:22 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/view/WebViewJsBridge.kt:144:13 'when' is exhaustive so 'else' is redundant here.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/view/dialog/compose/ETtsVoiceDialogFragment.kt:77:28 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/view/dialog/compose/ETtsVoiceDialogFragment.kt:110:19 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/view/dialog/compose/TtsSettingDialogFragment.kt:271:16 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/app/src/main/java/info/plateaukao/einkbro/view/dialog/compose/TtsSettingDialogFragment.kt:280:20 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:assembleDebug
+> Task :app:createDebugApkListingFileRedirect
+Kotlin build report is written to file:///home/runner/work/Wingdeck/Wingdeck/build/reports/kotlin-build/einkbro-build-2026-12-06-01-38-41-0.txt
+
+[Incubating] Problems report is available at: file:///home/runner/work/Wingdeck/Wingdeck/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 55s
+91 actionable tasks: 61 executed, 30 from cache
+Configuration cache entry stored.
+EXIT=0
