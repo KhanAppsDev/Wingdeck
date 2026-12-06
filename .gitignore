@@ -10,4 +10,5 @@ tools/test-results.json
 tools/probe-report.json
 tools/.build-stamp.json
 tools/.seen-update
+tools/.browser-sha
 tools/update-source.json

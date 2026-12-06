@@ -38,6 +38,7 @@ ACTIONS = [
     ]),
     ("APPS", [
         ("Open WingCalc on phone", "calc", "The calculator: keys move between screens as you turn the phone"),
+        ("Install / open WingBrowser", "browser", "Open-source browser with a control deck on the small screen"),
     ]),
     ("PHONE", [
         ("Status", "status", "What's installed, built and on the phone"),

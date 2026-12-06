@@ -1,4 +1,4 @@
 {
-  "version": 11,
-  "notes": "WingCalc, the first app: a calculator whose keys move between the two screens as you turn the phone. Cleaner layout in the two turned positions."
+  "version": 12,
+  "notes": "WingBrowser: a real open-source browser (EinkBro) with a control deck on the small screen. New button: Install / open WingBrowser."
 }

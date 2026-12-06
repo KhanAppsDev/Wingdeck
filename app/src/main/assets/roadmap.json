@@ -23,7 +23,7 @@
         {"title": "Posture engine shared by launcher and apps", "status": "done"},
         {"title": "WingCalc: 7 posture layouts (try it and send notes)", "status": "active"},
         {"title": "WingCalc: history", "status": "done"},
-        {"title": "WingCalc: unit conversions and graphing", "status": "next"}
+        {"title": "WingCalc: graphing and a sketch pad on the spare screen, unit conversions", "status": "next"}
       ]
     },
     {
@@ -40,7 +40,9 @@
       "name": "Later apps",
       "items": [
         {"title": "GBA emulator (Lemuroid fork)", "status": "later"},
-        {"title": "Browser", "status": "later"},
+        {"title": "WingBrowser (EinkBro fork): small-screen control deck (try it and send notes)", "status": "active"},
+        {"title": "YouTube (PipePipe fork): small-screen player controls", "status": "next"},
+        {"title": "Reddit (RedReader fork)", "status": "later"},
         {"title": "Notes", "status": "later"}
       ]
     }

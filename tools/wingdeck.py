@@ -879,7 +879,7 @@ def cmd_probe(a):
 UPDATE_INFO = ROOT / "tools" / "update.json"
 UPDATE_SOURCE = ROOT / "tools" / "update-source.json"   # {"github": "owner/repo", "branch": "main"}
 # Never overwritten by an update: your machine's settings, logs, results and build output.
-PROTECTED = ("local.properties", "tools/logs/", "tools/update-source.json", "tools/test-results.json",
+PROTECTED = ("local.properties", "tools/.browser-sha", "tools/logs/", "tools/update-source.json", "tools/test-results.json",
              "tools/probe-report.json", "tools/.build-stamp.json", "tools/.seen-update", "app/build/",
              ".gradle/", "build/")
 
@@ -1058,6 +1058,40 @@ def cmd_calc(_):
     print("  The keys move between the two screens as you change how you hold it.")
     print("  Anything you'd change: WingDeck home → ⚙ Settings → Tell Claude.")
 
+BROWSER_PKG = "info.plateaukao.einkbro.wing"
+BROWSER_BASE = "https://raw.githubusercontent.com/KhanAppsDev/Wingdeck/browser-apk/"
+BROWSER_STAMP = ROOT / "tools" / ".browser-sha"
+
+def cmd_browser(_):
+    """Install (or update) WingBrowser from the copy GitHub built, then open it."""
+    import urllib.request, tempfile
+    head("WINGBROWSER · open-source browser (EinkBro) with a small-screen control deck")
+    try:
+        latest = urllib.request.urlopen(BROWSER_BASE + "sha.txt", timeout=20).read().decode().strip()
+    except Exception as e:
+        fail(f"Couldn't reach GitHub to check for the browser ({e.__class__.__name__}). Check your internet and retry.")
+        return
+    have = BROWSER_STAMP.read_text().strip() if BROWSER_STAMP.exists() else ""
+    on_phone = f"package:{BROWSER_PKG}" in shell("pm", "list", "packages", BROWSER_PKG, check=False)
+    if on_phone and have == latest:
+        ok(f"Phone already has the latest WingBrowser ({latest}).")
+    else:
+        print(f"  Downloading WingBrowser {latest} (about 21 MB)…")
+        apk = Path(tempfile.gettempdir()) / "wingbrowser.apk"
+        with urllib.request.urlopen(BROWSER_BASE + "wingbrowser.apk", timeout=120) as r:
+            apk.write_bytes(r.read())
+        print("  Installing… (if the phone shows a Play Protect prompt, tap Install)")
+        out = run([ADB, "install", "-r", str(apk)], check=False)
+        if "Success" not in out:
+            fail("Install failed:\n" + out)
+            return
+        BROWSER_STAMP.write_text(latest)
+        ok("Installed WingBrowser")
+    shell("appops", "set", BROWSER_PKG, "SYSTEM_ALERT_WINDOW", "allow", check=False)
+    shell("monkey", "-p", BROWSER_PKG, "-c", "android.intent.category.LAUNCHER", "1", check=False)
+    print("  It's open on the phone. Swivel the phone open: the small screen becomes the control deck")
+    print("  (back, forward, tabs, paging, reader mode, text size, bookmarks). Close it and the deck goes away.")
+
 def cmd_progress(_):
     head("PROJECT PROGRESS")
     f = None
@@ -1217,6 +1251,7 @@ def main():
     sub.add_parser("update", help="apply the newest WingDeck update").set_defaults(fn=cmd_update)
     sub.add_parser("coach", help="guided on-phone test").set_defaults(fn=cmd_coach)
     sub.add_parser("calc", help="open WingCalc on the phone").set_defaults(fn=cmd_calc)
+    sub.add_parser("browser", help="install/open WingBrowser").set_defaults(fn=cmd_browser)
     sub.add_parser("progress", help="overall project progress").set_defaults(fn=cmd_progress)
     sub.add_parser("report", help="copy a report for Claude").set_defaults(fn=cmd_report)
     p = sub.add_parser("calibrate")
