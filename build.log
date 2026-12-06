@@ -1,0 +1,431 @@
+Fetching distribution (retrying 3 times, with an initial back off of 1000 ms).
+Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
+.............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+
+Welcome to Gradle 9.6.1!
+
+Here are the highlights of this release:
+ - Improved Configuration Cache hit rates
+ - Additional CLI rendering options
+ - Important project hierarchy lookup deprecations
+
+For more details see https://docs.gradle.org/9.6.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :preBuild UP-TO-DATE
+> Task :preDebugBuild UP-TO-DATE
+> Task :mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :redreader-common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :redreader-common:processResources NO-SOURCE
+> Task :redreader-datamodel:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :redreader-datamodel:processResources NO-SOURCE
+> Task :generateDebugBuildConfig
+> Task :generateDebugResources
+> Task :packageDebugResources
+> Task :processDebugNavigationResources
+> Task :generateDebugAssets UP-TO-DATE
+> Task :javaPreCompileDebug
+> Task :parseDebugLocalResources
+> Task :redreader-common:compileKotlin
+> Task :mergeDebugAssets
+> Task :redreader-common:compileJava NO-SOURCE
+> Task :redreader-common:classes UP-TO-DATE
+> Task :redreader-common:jar
+> Task :redreader-datamodel:compileKotlin NO-SOURCE
+> Task :redreader-datamodel:compileJava NO-SOURCE
+> Task :redreader-datamodel:classes UP-TO-DATE
+> Task :redreader-datamodel:jar
+> Task :compressDebugAssets
+> Task :generateDebugRFile
+> Task :generateDebugGlobalSynthetics
+> Task :checkDebugDuplicateClasses
+> Task :desugarDebugFileDependencies
+> Task :l8DexDesugarLibDebug
+> Task :compileDebugKotlin
+> Task :mergeExtDexDebug
+
+> Task :compileDebugKotlin
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/adapters/AccountListAdapter.kt:103:12 'fun startActivityForResult(p0: Intent, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/adapters/AccountListAdapter.kt:194:3 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/General.kt:28:8 'class NetworkInfo : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/LinkHandler.kt:200:15 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/LinkHandler.kt:210:15 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/LinkHandler.kt:231:15 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/RRError.kt:37:24 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/compose/ui/RRDropdownMenu.kt:397:19 'fun <T> updateTransition(transitionState: MutableTransitionState<T>, label: String? = ...): Transition<T>' is deprecated. Use rememberTransition() instead.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/http/okhttp/OKHTTPBackend.kt:246:11 Condition is always 'true'.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/http/okhttp/OKHTTPBackend.kt:271:11 Condition is always 'true'.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditOAuth.kt:19:8 'class ProgressDialog : AlertDialog' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditOAuth.kt:776:24 'constructor(p0: Context!): ProgressDialog' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditOAuth.kt:778:18 'fun setMessage(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditOAuth.kt:783:18 'var isIndeterminate: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditPostActions.kt:75:20 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditPostActions.kt:118:3 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/api/RedditPostActions.kt:517:15 'fun startActivityForResult(intent: Intent, requestCode: Int): Unit' is deprecated. This method has been deprecated in favor of using the Activity Result API
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+w: file:///home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/kthings/MaybeParseError.kt:30:14 The primary constructor is empty, no data will be serialized to 'Parcel'.
+
+> Task :compileDebugJavaWithJavac
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/adapters/GroupedRecyclerViewAdapter.java:58: warning: [unchecked] unchecked cast
+			onBindViewHolder((VH)viewHolder);
+			                     ^
+  required: VH
+  found:    ViewHolder
+  where VH is a type-variable:
+    VH extends ViewHolder declared in class Item
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/adapters/GroupedRecyclerViewAdapter.java:73: warning: [unchecked] unchecked cast
+		mItems = (ArrayList<Item<?>>[])new ArrayList[groups];
+		                               ^
+  required: ArrayList<Item<?>>[]
+  found:    ArrayList[]
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/RRFragment.java:66: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+		mParent.startActivityForResult(intent, requestCode);
+		       ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/RedditCommentView.java:447: warning: [deprecation] Observer in java.util has been deprecated
+		final Observer observer = (observable, o) -> {
+		      ^
+warning: [deprecation] Observable in java.util has been deprecated
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/RedditCommentView.java:457: warning: [deprecation] addObserver(Observer) in Observable has been deprecated
+		header.addObserver(observer);
+		      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/BaseActivity.java:203: warning: [deprecation] setStatusBarColor(int) in Window has been deprecated
+			window.setStatusBarColor(Color.TRANSPARENT);
+			      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/BaseActivity.java:212: warning: [deprecation] setNavigationBarColor(int) in Window has been deprecated
+		window.setNavigationBarColor(Color.TRANSPARENT);
+		      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/BaseActivity.java:217: warning: [deprecation] setStatusBarContrastEnforced(boolean) in Window has been deprecated
+			window.setStatusBarContrastEnforced(false);
+			      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/BaseActivity.java:322: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+		startActivityForResult(intent, requestCode);
+		^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/prepared/RedditRenderableComment.java:203: warning: [deprecation] Observer in java.util has been deprecated
+			final Observer observer = (observable, o) -> sb.replace(
+			      ^
+warning: [deprecation] Observable in java.util has been deprecated
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/prepared/RedditRenderableComment.java:208: warning: [deprecation] addObserver(Observer) in Observable has been deprecated
+			flair.addObserver(observer);
+			     ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:38: warning: [deprecation] Observable in java.util has been deprecated
+public class BetterSSB extends Observable {
+                               ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:53: warning: [deprecation] Observable() in Observable has been deprecated
+	public BetterSSB() {
+	                   ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:185: warning: [deprecation] setChanged() in Observable has been deprecated
+		this.setChanged();
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:186: warning: [deprecation] notifyObservers(Object) in Observable has been deprecated
+		this.notifyObservers(this.sb);
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:191: warning: [deprecation] setChanged() in Observable has been deprecated
+		this.setChanged();
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:192: warning: [deprecation] notifyObservers(Object) in Observable has been deprecated
+		this.notifyObservers(this.sb);
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:205: warning: [deprecation] setChanged() in Observable has been deprecated
+		this.setChanged();
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:206: warning: [deprecation] notifyObservers(Object) in Observable has been deprecated
+		this.notifyObservers(this.sb);
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:216: warning: [deprecation] setChanged() in Observable has been deprecated
+		this.setChanged();
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/BetterSSB.java:217: warning: [deprecation] notifyObservers(Object) in Observable has been deprecated
+		this.notifyObservers(this.sb);
+		    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/Optional.java:38: warning: [unchecked] unchecked cast
+		return (Optional<E>)EMPTY;
+		                    ^
+  required: Optional<E>
+  found:    Optional<CAP#1>
+  where E is a type-variable:
+    E extends Object declared in method <E>empty()
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/PrefsUtility.java:342: warning: [deprecation] Locale(String,String) in Locale has been deprecated
+			return LocaleListCompat.create(new Locale(split[0], split[1]));
+			                               ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/PrefsUtility.java:345: warning: [deprecation] Locale(String) in Locale has been deprecated
+		return LocaleListCompat.create(new Locale(value));
+		                               ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/OptionsMenuUtility.java:632: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+							activity.startActivityForResult(
+							        ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/jsonwrap/JsonObject.java:288: warning: [unchecked] unchecked cast
+							(Class<? extends JsonDeserializable>)fieldType));
+							                                     ^
+  required: Class<? extends JsonDeserializable>
+  found:    Class<CAP#1>
+  where CAP#1 is a fresh type-variable:
+    CAP#1 extends Object from capture of ?
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/ViewsBaseActivity.java:402: warning: [deprecation] setNavigationBarColor(int) in Window has been deprecated
+			getWindow().setNavigationBarColor(navBarColour);
+			           ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/things/RedditSubreddit.java:255: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+		context.startActivityForResult(intent, 1);
+		       ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PMSendActivity.java:181: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PMSendActivity.java:181: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PMSendActivity.java:181: warning: [deprecation] ProgressDialog(Context) in ProgressDialog has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PMSendActivity.java:183: warning: [deprecation] setMessage(CharSequence) in ProgressDialog has been deprecated
+			progressDialog.setMessage(getString(R.string.comment_reply_submitting_message));
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PMSendActivity.java:184: warning: [deprecation] setIndeterminate(boolean) in ProgressDialog has been deprecated
+			progressDialog.setIndeterminate(true);
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/reddit/SubredditDetails.java:96: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+		context.startActivityForResult(intent, 1);
+		       ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/WebViewFragment.java:250: warning: [deprecation] no in string has been deprecated
+								android.R.string.no,
+								                ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/WebViewFragment.java:231: warning: [deprecation] yes in string has been deprecated
+								android.R.string.yes,
+								                ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/MainActivity.java:579: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+			startActivityForResult(intent, 1);
+			^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/OAuthLoginActivity.java:113: warning: [deprecation] setSaveFormData(boolean) in WebSettings has been deprecated
+			settings.setSaveFormData(false);
+			        ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/OAuthLoginActivity.java:115: warning: [deprecation] setDatabaseEnabled(boolean) in WebSettings has been deprecated
+		settings.setDatabaseEnabled(false);
+		        ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:204: warning: [deprecation] setHasOptionsMenu(boolean) in Fragment has been deprecated
+		setHasOptionsMenu(true);
+		^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:437: warning: [deprecation] onCreateOptionsMenu(Menu,MenuInflater) in Fragment has been deprecated
+	public void onCreateOptionsMenu(
+	            ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:449: warning: [deprecation] onOptionsItemSelected(MenuItem) in Fragment has been deprecated
+	public boolean onOptionsItemSelected(final MenuItem item) {
+	               ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:483: warning: [deprecation] ProgressDialog in android.app has been deprecated
+				final ProgressDialog progressDialog = new ProgressDialog(mContext);
+				      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:483: warning: [deprecation] ProgressDialog in android.app has been deprecated
+				final ProgressDialog progressDialog = new ProgressDialog(mContext);
+				                                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:483: warning: [deprecation] ProgressDialog(Context) in ProgressDialog has been deprecated
+				final ProgressDialog progressDialog = new ProgressDialog(mContext);
+				                                      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:486: warning: [deprecation] setMessage(CharSequence) in ProgressDialog has been deprecated
+				progressDialog.setMessage(getString(R.string.comment_reply_submitting_message));
+				              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:488: warning: [deprecation] setIndeterminate(boolean) in ProgressDialog has been deprecated
+				progressDialog.setIndeterminate(true);
+				              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/postsubmit/PostSubmitContentFragment.java:611: warning: [deprecation] onOptionsItemSelected(MenuItem) in Fragment has been deprecated
+			return super.onOptionsItemSelected(item);
+			            ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentEditActivity.java:111: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentEditActivity.java:111: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentEditActivity.java:111: warning: [deprecation] ProgressDialog(Context) in ProgressDialog has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentEditActivity.java:113: warning: [deprecation] setMessage(CharSequence) in ProgressDialog has been deprecated
+			progressDialog.setMessage(getString(R.string.comment_reply_submitting_message));
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentEditActivity.java:114: warning: [deprecation] setIndeterminate(boolean) in ProgressDialog has been deprecated
+			progressDialog.setIndeterminate(true);
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentReplyActivity.java:211: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentReplyActivity.java:211: warning: [deprecation] ProgressDialog in android.app has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentReplyActivity.java:211: warning: [deprecation] ProgressDialog(Context) in ProgressDialog has been deprecated
+			final ProgressDialog progressDialog = new ProgressDialog(this);
+			                                      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentReplyActivity.java:214: warning: [deprecation] setMessage(CharSequence) in ProgressDialog has been deprecated
+			progressDialog.setMessage(getString(R.string.comment_reply_submitting_message));
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/CommentReplyActivity.java:216: warning: [deprecation] setIndeterminate(boolean) in ProgressDialog has been deprecated
+			progressDialog.setIndeterminate(true);
+			              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/PostListingActivity.java:401: warning: [deprecation] startActivityForResult(Intent,int) in ComponentActivity has been deprecated
+			startActivityForResult(intent, 1);
+			^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/activities/ImageViewActivity.java:1240: warning: [deprecation] Movie in android.graphics has been deprecated
+				final Movie movie;
+				      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:31: warning: [deprecation] Movie in android.graphics has been deprecated
+	private final Movie mMovie;
+	              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:36: warning: [deprecation] Movie in android.graphics has been deprecated
+	public static Movie prepareMovie(
+	              ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:41: warning: [deprecation] Movie in android.graphics has been deprecated
+		final Movie movie = Movie.decodeByteArray(data, offset, length);
+		      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:41: warning: [deprecation] Movie in android.graphics has been deprecated
+		final Movie movie = Movie.decodeByteArray(data, offset, length);
+		                    ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:41: warning: [deprecation] decodeByteArray(byte[],int,int) in Movie has been deprecated
+		final Movie movie = Movie.decodeByteArray(data, offset, length);
+		                         ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:43: warning: [deprecation] duration() in Movie has been deprecated
+		if(movie.duration() < 1) {
+		        ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:51: warning: [deprecation] Movie in android.graphics has been deprecated
+	public GIFView(final Context context, final Movie movie) {
+	                                            ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:69: warning: [deprecation] width() in Movie has been deprecated
+				(float)getWidth() / mMovie.width(),
+				                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:70: warning: [deprecation] height() in Movie has been deprecated
+				(float)getHeight() / mMovie.height());
+				                           ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:74: warning: [deprecation] width() in Movie has been deprecated
+				((float)getWidth() / scale - (float)mMovie.width()) / 2f,
+				                                          ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:75: warning: [deprecation] height() in Movie has been deprecated
+				((float)getHeight() / scale - (float)mMovie.height()) / 2f);
+				                                           ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:82: warning: [deprecation] duration() in Movie has been deprecated
+		mMovie.setTime((int)((now - movieStart) % mMovie.duration()));
+		                                                ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:82: warning: [deprecation] setTime(int) in Movie has been deprecated
+		mMovie.setTime((int)((now - movieStart) % mMovie.duration()));
+		      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/views/GIFView.java:83: warning: [deprecation] draw(Canvas,float,float,Paint) in Movie has been deprecated
+		mMovie.draw(canvas, 0, 0, paint);
+		      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/PrefsBackup.java:278: warning: [unchecked] unchecked cast
+					root = new MapReader((Map<Object, Object>)rootObj);
+					                                          ^
+  required: Map<Object,Object>
+  found:    Object
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/PrefsBackup.java:372: warning: [unchecked] unchecked cast
+								editor.putStringSet(key, (Set<String>)value);
+								                                      ^
+  required: Set<String>
+  found:    Object
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/common/ScreenreaderPronunciation.java:29: warning: [deprecation] Locale(String) in Locale has been deprecated
+	private static final String LANGUAGE_CODE_EN = new Locale("en").getLanguage();
+	                                               ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/settings/SettingsFragment.java:729: warning: [deprecation] fromHtml(String) in Html has been deprecated
+			choices.add(Html.fromHtml("<small>" + path +
+			                ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/image/LegacySaveImageCallback.java:91: warning: [deprecation] ACTION_MEDIA_SCANNER_SCAN_FILE in Intent has been deprecated
+							Intent.ACTION_MEDIA_SCANNER_SCAN_FILE,
+							      ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/receivers/NewMessageChecker.java:300: warning: [deprecation] Builder(Context) in Builder has been deprecated
+		final NotificationCompat.Builder notification = new NotificationCompat.Builder(
+		                                                ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/receivers/NewMessageChecker.java:319: warning: [deprecation] getNotification() in Builder has been deprecated
+		nm.notify(0, notification.getNotification());
+		                         ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/org/quantumbadger/redreader/fragments/AccountListDialog.java:67: warning: [deprecation] onActivityResult(int,int,Intent) in Fragment has been deprecated
+	public void onActivityResult(
+	            ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/jp/tomorrowkey/android/gifplayer/GifDecoder.java:205: warning: [deprecation] ARGB_4444 in Config has been deprecated
+		image = Bitmap.createBitmap(dest, width, height, Config.ARGB_4444);
+		                                                       ^
+/home/runner/work/Wingdeck/Wingdeck/src/main/java/jp/tomorrowkey/android/gifplayer/GifDecoder.java:590: warning: [deprecation] ARGB_4444 in Config has been deprecated
+		image = Bitmap.createBitmap(width, height, Config.ARGB_4444);
+		                                                 ^
+86 warnings
+
+> Task :processDebugJavaRes
+> Task :mergeLibDexDebug
+> Task :mapDebugSourceSetPaths
+> Task :checkDebugAarMetadata
+> Task :compileDebugNavigationResources
+> Task :mergeDebugJavaResource
+> Task :createDebugCompatibleScreenManifests
+> Task :extractDeepLinksDebug
+> Task :processDebugMainManifest
+> Task :processDebugManifest
+> Task :mergeDebugJniLibFolders
+> Task :validateSigningDebug
+> Task :writeDebugAppMetadata
+> Task :mergeDebugNativeLibs
+> Task :writeDebugSigningConfigVersions
+> Task :processDebugManifestForPackage
+> Task :mergeDebugResources
+> Task :stripDebugDebugSymbols
+warn: removing resource org.quantumbadger.redreader.wing:string/accessibility_subtitle_points_withperiod without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/backup_preferences_error_old_android_message without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/backup_preferences_error_old_android_title without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/inline_preview_prompt_keep_showing without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/inline_preview_prompt_message without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/inline_preview_prompt_title without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/inline_preview_prompt_turn_off without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/mainmenu_random without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/mainmenu_random_nsfw without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/pref_menus_show_random_main_menu_title without required default value.
+warn: removing resource org.quantumbadger.redreader.wing:string/pref_not_supported_before_lollipop without required default value.
+
+> Task :processDebugResources
+> Task :dexBuilderDebug
+> Task :mergeProjectDexDebug
+> Task :packageDebug
+> Task :createDebugApkListingFileRedirect
+> Task :assembleDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/Wingdeck/Wingdeck/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 26s
+42 actionable tasks: 42 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
+EXIT=0
