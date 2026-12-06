@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <!-- App -->
+    <string name="app_name">EinkBro</string>
+    <string name="list_empty">Текущий список пуст. </string>
+    <string name="bookmarks">Закладки</string>
+    <string name="album_title_history">История</string>
+    <string name="album_title_home">Главная</string>
+    <string name="search_hint">Поиск</string>
+
+    <!-- Menu -->
+    <string name="main_menu_new_tab">Новая фоновая вкладка</string>
+    <string name="main_menu_new_tabOpen">Новая вкладка</string>
+    <string name="main_omnibox_input_hint">Поиск или ввод URL-адреса</string>
+    <string name="menu_open_with">Открыть в…</string>
+
+    <string name="menu_quit">Выход</string>
+    <string name="menu_openFav">Открыть Избранное</string>
+    <string name="menu_delete">Удалить</string>
+    <string name="menu_refresh_icon">Обновить значок</string>
+    <string name="toast_favicon_not_found">Значок для этого сайта не найден</string>
+    <string name="menu_edit">Изменить</string>
+    <string name="menu_closeTab">Закрыть вкладку</string>
+    <string name="menu_download">Загрузки</string>
+    <string name="menu_fav">Сделать стартовой страницей</string>
+    <string name="menu_sc">Ярлык на раб. стол</string>
+
+    <string name="menu_share_link">Поделиться ссылкой</string>
+
+    <string name="menu_save_bookmark">Добавить в закладки</string>
+    <string name="menu_save_as">Сохранить как…</string>
+    <string name="menu_save_pdf">Сохранить в PDF</string>
+
+    <string name="menu_other_searchSite">Найти на странице</string>
+    <string name="menu_other_info">О программе EinkBro</string>
+
+    <!-- Dialog -->
+    <string name="dialog_title_hint">Заголовок:</string>
+    <string name="dialog_url_hint">URL:</string>
+    <string name="dialog_extension_hint">Расширение (например: \".jpg\"):</string>
+    <string name="dialog_title_download">Вы хотите загрузить файл?</string>
+    <string name="dialog_content_resubmission">Хотели бы вы повторно отправить свои данные?</string>
+
+    <!-- Settings -->
+
+    <!-- Browser setting -->
+    <string name="setting_title_clear_control">Управление данными</string>
+    <string name="setting_title_start_control">Настройки сайтов</string>
+
+    <string name="setting_title_search_engine">Поисковая система</string>
+    <string name="setting_summary_search_engine">Выберите поисковую систему</string>
+    <string name="setting_summary_search_engine_google">Google</string>
+    <string name="setting_summary_search_engine_duckduckgo">DuckDuckGo</string>
+    <string name="setting_summary_search_engine_startpage">Startpage</string>
+    <string name="setting_summary_search_engine_startpage_de">Startpage (de)</string>
+    <string name="setting_summary_search_engine_bing">Bing</string>
+    <string name="setting_summary_search_engine_baidu">Baidu</string>
+    <string name="setting_summary_search_engine_yandex">Яндекс</string>
+    <string name="setting_summary_search_engine_searx">Searx</string>
+    <string name="setting_summary_search_engine_qwant">Qwant</string>
+    <string name="setting_summary_search_engine_ecosia">Ecosia</string>
+
+
+
+    <string name="setting_title_remote">Данные с посторонних сайтов</string>
+    <string name="setting_summary_remote">Включить данные, не поступающих напрямую с посещаемого сайта.
+        Отключение этой функции повысит уровень безопасности, ускорит загрузку страницы и сэкономит объем трафика, но некоторое содержимое перестанет отображаться</string>
+
+    <string name="setting_title_save_data">Запрос \'Сохранить данные\'</string>
+    <string name="setting_summary_save_data">Сообщать веб-сайтам, что Вы хотите сохранять данные. Поддерживаемые веб-сайты будут загружаться быстрее</string>
+
+
+    <!-- Browser start -->
+    <string name="setting_title_images">Изображения</string>
+    <string name="setting_summary_images">Включить отображение изображений. Отключение этой опции может быть полезно для экономии мобильных данных и ускорения
+        загрузки сайтов</string>
+
+    <string name="setting_title_cookie">Куки</string>
+    <string name="setting_summary_cookie">Включить куки. Куки представляют собой небольшие текстовые файлы, хранящиеся на вашем устройстве.
+        Веб-сайты используют их, например, для хранения пользовательских настроек (например, настроек поиска), но они также могут использоваться для сбора 
+        личных данных пользователя. Сторонние куки, собирающие данные пользователя для показа рекламы, всегда отключены</string>
+    <string name="setting_summary_cookie_delete">Если включено, все куки-файлы будут удалены, в том числе и куки доверенных веб-сайтов</string>
+    <string name="setting_title_whitelistCookie">Белый список куки</string>
+    <string name="setting_summary_whitelistCookie">Если вы отключили куки, вы можете использовать этот белый список, чтобы разрешить сайтам, которым вы доверяете,
+        использовать сохранённые куки</string>
+
+    <string name="setting_title_javascript">JavaScript</string>
+    <string name="setting_summary_javascript">Включить JavaScript. Многим веб-сайтам нужен JavaScript для корректного отображения некоторых элементов (меню, загрузка и 
+        показ изображений и др.), но он также может быть использован для атак</string>
+    <string name="setting_title_whitelistJS">Белый список JavaScript</string>
+    <string name="setting_summary_whitelistJS">Если вы отключили JavaScript, вы можете использовать этот белый список, чтобы разрешить сайтам, которым вы доверяете,
+        использовать JavaScript</string>
+
+    <string name="setting_title_adblock">AdBlock</string>
+    <string name="setting_summary_adblock">Включить AdBlock, чтобы заблокировать раздражающую рекламу. При включении сайты будут загружаться быстрее</string>
+    <string name="setting_title_whitelist">Белый список AdBlock</string>
+    <string name="setting_summary_whitelist">Разрешить этим сайтам показывать рекламу. Некоторые сайты не работают, когда AdBlock включен</string>
+
+    <string name="setting_title_location">Местоположение</string>
+    <string name="setting_summary_location">Разрешить веб-сайтам доступ к вашему местоположению. Некоторым веб-сайтам (таким, как Google Карты) нужен этот
+        параметр для корректной работы</string>
+
+    <string name="setting_title_history">История</string>
+    <string name="setting_summary_history">Сохранять историю посещаемых веб-сайтов</string>
+    <string name="save_history_mode_save_when_open">При открытии вкладки</string>
+    <string name="save_history_mode_save_when_close">При закрытии вкладки</string>
+    <string name="save_history_mode_disabled">Не сохрянять</string>
+
+
+    <!-- Browser clear -->
+    <string name="clear_title_quit">Очищать данные при выходе из приложения</string>
+    <string name="clear_summary_quit">Каждый раз при выходе из EinkBro все вышеперечисленные выбранные данные будут удаляться</string>
+    <string name="clear_title_cache">Очистить кэш</string>
+    <string name="clear_title_cookie">Очистить куки</string>
+    <string name="clear_title_history">Очистить историю</string>
+    <string name="clear_title_indexedDB">Очистить \"индексированные базы данных\" и \"локальное хранилище WebView\"</string>
+
+    <string name="clear_title_deleteDatabase">Удалить базу данных</string>
+    <string name="clear_summary_deleteDatabase">Удалить всю базу данных (стартовую страницу, закладки, историю и белые списки)</string>
+
+
+    <!-- App setting -->
+    <string name="setting_title_ui">Интерфейс</string>
+
+    <string name="setting_title_data">Резервное копирование</string>
+
+
+    <string name="setting_title_searchEngine">Пользовательская поисковая система</string>
+
+    <string name="setting_title_userAgent">Пользовательский User Agent</string>
+
+    <!-- App behavior -->
+    <string name="setting_title_toolbar">Панель инструментов / Информационная панель</string>
+    <string name="setting_title_hideToolbar">Скрывать панель инструментов</string>
+    <string name="setting_summary_hide">Использовать весь экран при прокрутке сайтов. Чтобы покинуть полноэкранный режим нажмите кнопку Назад</string>
+
+    <string name="setting_title_behavior">Поведение</string>
+
+    <string name="setting_title_toolbarShow">Показывать сначала панель инструментов</string>
+    <string name="setting_summary_toolbarShow">Нажатие кнопки Назад сначала покажет панель инструментов, затем сделает переход на предыдущую страницу</string>
+
+    <string name="setting_title_nav_pos">Положение</string>
+    <string name="setting_summary_nav_pos">Определите, где будет размещена \"Кнопка навигации\"</string>
+    <string name="setting_summary_nav_pos_right">Справа</string>
+    <string name="setting_summary_nav_pos_left">Cлева</string>
+    <string name="setting_summary_nav_pos_center">По центру</string>
+    <string name="setting_summary_nav_pos_not_show">Не показывать</string>
+    <string name="setting_summary_nav_pos_custom">Настроить</string>
+
+
+    <string name="setting_title_confirm_tab_close">Подтверждать закрытие вкладки</string>
+    <string name="setting_summary_confirm_tab_close">Показывать ли диалоговое окно при закрытии вкладки</string>
+
+
+    <string name="setting_title_saveTabs">Сохранять вкладки</string>
+    <string name="setting_summary_saveTabs">Сохранять вкладки, чтобы их потом можно было открыть</string> <!-- This string needs improvement -->
+
+    <!-- Gestures -->
+    <string name="setting_gestures">Жесты</string>
+
+    <string name="setting_gestures_use_title">Включить свайпы по \"Кнопке навигации\"</string>
+    <string name="setting_gestures_use_summary">Включить свайпы по \"Кнопке Навигации\" для быстрого исполнения некоторых действий</string>
+
+    <string name="setting_multitouch_use_title">Включить свайпы двумя пальцами</string>
+    <string name="setting_multitouch_use_summary">Использовать свайпы двумя пальцами</string>
+
+    <string name="setting_gesture_up">Свайп вверх</string>
+    <string name="setting_gesture_down">Свайп вниз</string>
+    <string name="setting_gesture_left">Свайп влево</string>
+    <string name="setting_gesture_right">Свайп вправо</string>
+
+    <string name="nothing">Ничего</string>
+    <string name="forward_in_history">Переслать в историю</string> <!-- Improve -->
+    <string name="back_in_history">Вернуться в историю</string> <!-- Improve -->
+    <string name="scroll_to_top">Прокрутка вверх</string> <!-- Check -->
+    <string name="scroll_to_bottom">Прокрутка вниз</string> <!-- Check -->
+    <string name="switch_to_left_tab">Переключиться на левую вкладку</string>
+    <string name="switch_to_right_tab">Переключиться на правую вкладку</string>
+    <string name="show_overview">Показать обзор</string> <!-- Check -->
+    <string name="open_new_tab">Открыть новую вкладку</string>
+    <string name="close_tab">Закрыть вкладку</string>
+    <string name="page_up">Page Up</string>
+    <string name="page_down">Page Down</string>
+
+    <!-- Data -->
+
+
+
+    <string name="setting_title_export_appData">Экспортировать данные</string>
+    <string name="setting_summary_export_appData">Экспортировать данные браузера (История, Закладки) и ваши настройки</string>
+    <string name="setting_title_import_appData">Импортировать данные</string>
+    <string name="setting_summary_import_appData">Импортировать данные браузера с помощью zip-файла с экспортированными данными</string>
+    <string name="backup_category_all_preferences">Все настройки</string>
+    <string name="backup_category_gpt_settings">Генеративный ИИ</string>
+    <string name="backup_category_bookmarks">Закладки</string>
+    <string name="backup_category_history">История</string>
+    <string name="dialog_title_backup_categories">Выберите данные для резервного копирования</string>
+    <string name="dialog_title_restore_categories">Выберите данные для восстановления</string>
+    <string name="setting_title_share_appData">Поделиться данными приложения</string>
+    <string name="setting_summary_share_appData">Отправить данные приложения на другое устройство по локальной сети</string>
+    <string name="setting_title_receive_appData">Получить данные приложения</string>
+    <string name="setting_summary_receive_appData">Получить данные приложения с другого устройства по локальной сети</string>
+    <string name="share_broadcasting">Трансляция в локальной сети…</string>
+    <string name="share_waiting">Ожидание данных с другого устройства…</string>
+
+    <string name="title_appData">Данные приложения</string>
+
+    <!-- Others setting -->
+
+    <!-- Toast -->
+    <string name="toast_copy_successful">Успешно скопировано</string>
+
+
+    <string name="toast_input_empty">Вы ничего не ввели</string>
+    <string name="toast_load_error">Не удается загрузить этот сайт</string>
+    <string name="toast_share_failed">Не удаётся поделиться этой страницей</string>
+
+    <string name="toast_start_download">Начало загрузки</string>
+    <string name="toast_error">Упс, что-то пошло не так…</string>
+    <string name="toast_edit_successful">Успешно сохранено!</string>
+    <string name="toast_webview_forward">Не удается загрузить следующий сайт</string>
+    <string name="toast_restart">Чтобы применить изменения, необходимо перезапустить EinkBro. Закрыть сейчас?</string>
+    <string name="toast_close_tab">Хотите закрыть текущую вкладку?</string>
+    <string name="toast_downloadComplete">Загрузка завершена. Открыть файл?</string>
+
+
+    <!-- Whitelist -->
+    <string name="whitelist_add">Добавить</string>
+
+    <string name="setting_summary_desktop">Поддерживать режим ПК для данного вебсайта</string> <!-- Check -->
+    <string name="history">История</string>
+    <string name="location">Местоположение</string>
+    <string name="media_continue">Фоновое воспроизведение</string>
+    <string name="show_touch_area_hint">Показать границу области нажатия</string>
+    <string name="bold_font">Жирный шрифт</string>
+    <string name="white_background">Белый фон</string>
+    <string name="desktop_mode">Версия для ПК</string>
+    <string name="setting_title_page_left_value">Зарезервированная высота страницы</string>
+    <string name="setting_summary_page_left_value">Высота, которая должна быть зарезервирована при переходе на следующую страницу</string>
+    <string name="setting_title_pdf_paper_size">Размер листа PDF для печати</string>
+    <string name="vertical_read">Вертикальный режим</string>
+    <string name="reader_mode">Режим чтения</string>
+    <string name="reader_settings">Настройки режима чтения</string>
+    <string name="page_margin">Поля страницы</string>
+    <string name="line_spacing">Межстрочный интервал</string>
+    <string name="two_column_in_landscape">Две колонки в альбомной ориентации</string>
+    <string name="keep_extra_content">сохранять дополнительное содержимое</string>
+    <string name="touch_area_setting">Настройка области нажатия</string>
+    <string name="menu_save_epub">Сохранить в EPUB</string>
+    <string name="saving_epub">Идёт сохранение файла EPUB</string>
+    <string name="menu_open_epub">Открыть\nEPUB</string>
+    <string name="new_epub_or_from_picker">Создать новый файл или выбрать название</string>
+    <string name="new_pdf_or_from_picker">Создать новый файл или выбрать название</string>
+    <string name="title">Название главы</string>
+    <string name="title_in_toc">Название главы в оглавлении</string>
+    <string name="book_name">Название книги</string>
+    <string name="book_name_description">Введите название книги</string>
+    <string name="volume_page_turn">Кнопки громкости</string>
+    <string name="volume_page_turn_summary">Перелистывание страниц клавишами громкости</string>
+    <string name="folder_name">Название папки закладок</string>
+    <string name="folder_name_description">Введите название папки закладок</string>
+    <string name="setting_title_export_bookmarks">Экспорт закладок</string>
+    <string name="setting_title_import_bookmarks">Импорт закладок</string>
+    <string name="setting_title_export_userscripts">Экспорт пользовательских скриптов</string>
+    <string name="setting_title_import_userscripts">Импорт пользовательских скриптов</string>
+    <string name="backup_category_userscripts">Пользовательские скрипты</string>
+    <string name="backup_category_transcripts">Расшифровки видео</string>
+    <string name="backup_category_chat_sessions">Сеансы чата с ИИ</string>
+    <string name="setting_title_incognito">Режим Инкогнито</string>
+    <string name="back">Назад</string>
+    <string name="refresh">Обновить</string>
+    <string name="touch_turn_page">Прокрутка страниц нажатием</string>
+    <string name="tab_preview">Предпросмотр вкладок</string>
+    <string name="font_size">Размер шрифта</string>
+    <string name="settings">Настройки</string>
+    <string name="toolbars">Настройки панели инструментов</string>
+    <string name="font_size_increase">Увеличить шрифт</string>
+    <string name="font_size_decrease">Уменьшить шрифт</string>
+    <string name="fullscreen">Полный экран</string>
+    <string name="forward">Вперёд</string>
+    <string name="rotate">Поворот</string>
+    <string name="translate">Перевести</string>
+    <string name="toolbar_title">Заголовок</string>
+    <string name="setting_title_screen_awake">Держать экран включенным</string>
+    <string name="setting_summary_screen_awake">Держать экран постоянно включенным</string>
+    <string name="input_url">Введите URL</string>
+    <string name="setting_title_useUpDown">Использовать клавиши Вверх/Вниз</string>
+    <string name="setting_summary_useUpDownKey">Использовать клавиши Вверх/Вниз для прокрутки страниц. Полезно для Bluetooth-устройств</string>
+    <string name="setting_title_enable_pull_to_refresh">Потянуть для обновления</string>
+    <string name="setting_summary_enable_pull_to_refresh">Проведите вниз в верхней части страницы, чтобы перезагрузить</string>
+    <string name="setting_title_process_text">Пользовательский URL для поиска из других приложений</string>
+    <string name="split_screen">Разделение экрана</string>
+    <string name="dark_mode">Тёмный режим</string>
+    <string name="setting_summary_dark_mode">Настроить тёмный режим</string>
+    <string name="hie_touch_area_when_input">Отключить во время ввода</string> <!-- Typo in variable name -->
+    <string name="switch_touch_area_action">Изменить направление прокрутки</string>
+    <string name="switch_touch_area_action_short">Изм. напр. прокрутки</string>
+    <string name="no_previous_page">Предыдущая страница отсутствует!</string>
+    <string name="translation_mode">Режим перевода</string>
+
+
+    <!-- Strings used for fragments for navigation -->
+    <string name="system_default">По умолчанию</string>
+    <string name="serif">Serif</string>
+    <string name="googleserif">Google Serif</string>
+    <string name="custom_font">Свой</string>
+    <string name="font_type">Тип Шрифта</string>
+    <string name="menu_quickToggle">Быстрые опции</string>
+    <string name="setting_title_vi_binding">Включить сочетания клавиш Vi</string>
+    <string name="setting_summary_vi_binding">Включить сочетания клавиш Vi для более быстрой навигации с помощью клавиатуры</string>
+    <string name="setting_clear_recent_bookmarks">Очистить список недавних закладок</string>
+    <string name="setting_summary_clear_recent_bookmarks">Очистить список недавно использовавшихся закладок</string>
+    <string name="setting_title_hide_menu_items">Скрыть редко используемые пункты меню</string>
+    <string name="setting_summary_hide_menu_items">Нажмите на пункты, чтобы скрыть их из главного меню</string>
+    <string name="menu_reorder">Изменить порядок</string>
+    <string name="menu_hide_hint_tap">Нажмите на пункт, чтобы скрыть его. Используйте значок обмена для изменения порядка.</string>
+    <string name="menu_hide_hint_reorder">Нажмите и удерживайте, затем перетащите внутри строки для изменения порядка. Нажмите значок галочки, чтобы завершить.</string>
+    <string name="recently_used_bookmarks">Недавно Использовавшиеся Закладки</string>
+    <string name="menu_send_link">Отправить ссылку</string>
+    <string name="done">Закройте это окно, когда завершится передача данных</string> <!-- Check -->
+    <string name="menu_receive">Принять данные</string>
+    <string name="setting_title_background_loading">Загружать неактивные вкладки</string>
+    <string name="setting_summary_background_loading">Если вкладка неактивна, всё равно загружать данные в фоне</string>
+    <string name="setting_title_search">Поиск</string>
+    <string name="dialog_toc_title">Оглавление</string>
+    <string name="changelogs">Что Нового</string>
+    <string name="contributors">Вкладчики</string>
+    <string name="title_about">О программе</string>
+    <string name="setting_title_auto_fill_form">Автоматически заполнять формы</string>
+    <string name="setting_summary_auto_fill_form">Если включено, формы будут автоматически заполняться</string>
+    <string name="setting_title_trim_input_url">Обрезать введённый текст</string>
+    <string name="setting_summary_trim_input_url">Убирать текст без префикса http в строке ввода</string>
+    <string name="no_bookmarks">Чтобы добавить закладку зажмите иконку Закладок</string>
+    <string name="always_enable_zoom">Масштабирование содержимого для всех сайтов</string>
+    <string name="setting_summary_enable_zoom">Принудительно масштабировать содержимое некоторых веб-сайтов</string>
+    <string name="setting_title_debug">Включить отладку WebView</string>
+    <string name="setting_summary_debug">Включите эту опцию для отладки WebView</string>
+    <string name="setting_title_prune_query_parameter">Сократить параметры отслеживания в URL</string>
+    <string name="setting_summary_prune_query_parameter">Такие параметры отслеживания, как utm_medium, utm_source и другие будут удаляться из URL</string>
+    <string name="setting_title_show_tab_bar">Показывать панель вкладок</string>
+    <string name="setting_summary_show_tab_bar">Всегда показывать панель вкакладок над панелью инструментов</string>
+    <string name="setting_title_side_tab_bar_on_top">Панель вкладок сверху</string>
+    <string name="setting_summary_side_tab_bar_on_top">С вертикальной панелью инструментов размещать панель вкладок сверху, а не снизу</string>
+    <string name="error_download_link_invalid">Ссылка для скачивания недействительна</string>
+    <string name="duplicate_tab">Дублировать вкладку</string>
+    <string name="password">Пароль</string>
+    <string name="user_name">Имя пользователя</string>
+    <string name="authentication">Аутентификация</string>
+    <string name="setting_title_edit_homepage">Изменить адрес домашней страницы</string>
+    <string name="setting_title_plus_behavior">Поведение новой вкладки</string>
+    <string name="setting_summary_plus_behavior">Укажите, что должно отображаться при добавлении новой вкладки</string>
+    <string name="setting_title_translated_langs">Языки перевода для Google Переводчика</string>
+    <string name="setting_summary_translated_langs">Настройте языки для перевода (en, fr, de, zh-TW, zh-CN)</string>
+    <string name="menu">Меню</string>
+    <string name="menu_tts">Прочесть страницу вслух</string>
+    <string name="read_speed">Скорость чтения</string>
+    <string name="setting_summary_custom_process_text_url">Настроить URL-префикс, который будет использоваться для поиска выделенного в другом приложении текста</string>
+
+    <string name="plus_start_input_url">Начать ввод адреса</string>
+    <string name="plus_show_homepage">Показать статую страницу</string>
+    <string name="plus_show_bookmarks">Показать Недавние Закладки</string>
+    <string name="plus_show_start_page">Показать начальную страницу</string>
+    <string name="start_page_pick_bookmark">Выбрать из закладок</string>
+    <string name="start_page_enter_manually">Ввести вручную</string>
+    <string name="start_page_edit_title">Изменить заголовок</string>
+    <string name="start_page_set_background">Установить фоновое изображение</string>
+    <string name="start_page_clear_background">Удалить фоновое изображение</string>
+    <string name="dark_mode_follow_system">Как в системе</string>
+    <string name="dark_mode_force_on">Включить принудительно</string>
+    <string name="dark_mode_disabled">Выключить</string>
+    <string name="title_activity_setting">Настройка Активити</string>
+    <string name="setting_title_video_auto_fullscreen">Включить воспроизведение видео в полноэкранном режиме</string>
+    <string name="setting_summary_video_auto_fullscreen">Когда начнётся воспроизведение видео, экран будет автоматически переходить в полноэкранный режим</string>
+    <string name="setting_title_video_pip">Включить режим Картинка-в-картинке</string>
+    <string name="setting_summary_video_pip">Если выйти из приложения во время воспроизведения видео в полноэкранном режиме, автоматически включится маленькое окошко, в котором будет продолжено воспроизведение</string>
+    <string name="empty_whitelist_hint">Пожалуйста, добавьте новый домен с помощью кнопки плюса в правом верхнем углу</string>
+    <string name="google_full_page">Google: Вся страница</string>
+    <string name="google_in_place">Google: На Месте</string>
+    <string name="setting_title_update_adblock">Обновить конфигурацию AdBlock</string>
+    <string name="setting_summary_update_adblock">Запустить обновление сайтов AdBlock</string>
+    <string name="toast_backup_successful">Резервная копия успешно создана!</string>
+    <string name="setting_title_enable_ssl_error_dialog">Показывать окно ошибок SSL</string>
+    <string name="setting_summary_enable_ssl_error_dialog">Показывать окно ошибки, когда что-то идёт не так с SSL</string>
+    <string name="manual">Руководство</string>
+    <string name="black_font">Чёрный шрифт</string>
+    <string name="settings_title_back_key_behavior">Поведение кнопки Назад</string>
+    <string name="settings_summary_back_key_behavior">Закрывать вкладку, если она находится на первой странице в истории</string>
+    <string name="page_count">Кол-во страниц</string>
+    <string name="setting_title_userAgent_toggle">Включить пользовательский юзер-агент</string>
+    <string name="setting_summary_userAgent_toggle">Включить пользовательский юзер-агент</string>
+    <string name="setting_summary_userAgent">Введите здесь предпочитаемый юзер-агент</string>
+    <string name="content_adjustment">Регулировка Страницы</string>
+    <string name="share_save"><![CDATA[Поделиться и Сохранить]]></string>
+    <string name="setting_title_chat_gpt">Генеративный ИИ</string>
+    <string name="setting_title_edit_gpt_api_key">Введите ключ OpenAI, чтобы использовать эту функцию</string>
+    <string name="setting_summary_edit_gpt_api_key">Введите ключ для того, чтобы использовать эту функцию</string>
+    <string name="gpt_api_key_not_set">Добавьте Ключ OpenAI в Настройках</string>
+    <string name="dialog_touch_area_enable">Включить листание</string>
+    <string name="show_default_text_menu">Показывать Системное Меню Для Выделенного Текста</string>
+    <string name="setting_summary_show_default_text_menu">При выделении текста показывать системное меню действий</string>
+    <string name="google_translate">Google Переводчик</string>
+    <string name="translate_by_paragraph">Translate by Paragraph</string>
+    <string name="translation_language">Язык перевода</string>
+    <string name="misc">Разное</string>
+    <string name="papago">Papago</string>
+    <string name="source_language">Исходный Язык</string>
+    <string name="inter_translate">Inter Translate</string>
+    <string name="translate_image_key">Ключ Для Перевода Изображений</string>
+    <string name="translate_image_key_summary">Введите необходимый ключ, чтобы использовать режим перевода изображений</string>
+    <string name="papago_language_setting">Настройка Языка</string>
+    <string name="toggle_touch_turn_page">Включить прокрутку страниц нажатием</string>
+    <string name="use_it_on_dict_search">Использовать ИИ для словарного поиска</string>
+    <string name="setting_summary_search_in_dict">Использовать ИИ для поиска в ридерах</string> <!-- Meaning unclear, need context -->
+    <string name="hide_statusbar">Спрятать системную строку состояния</string>
+    <string name="setting_summary_hide_statusbar">Всегда прятать системную строку состояния</string>
+    <string name="enable_touch_area_as_arrow_key">Использовать как клавиши ← →</string>
+    <string name="setting_title_chat_stream">Посимвольный Вывод</string>
+    <string name="setting_summary_chat_stream">Ответ будет отображаться символ за символом</string>
+    <string name="setting_dual_caption">Двойные Субтитры для Youtube</string>
+    <string name="setting_summary_dual_caption">Выберите язык для вторых субтитров</string>
+    <string name="naver_translate">Naver Translate</string>
+    <string name="setting_title_gpt_model_name">Название Модели ChatGPT</string>
+    <string name="setting_summary_gpt_model_name">Модель по умолчанию — gpt-3.5-turbo. Встаьте другое название модели, если необходимо</string>
+    <string name="papago_translate_by_screen">Papago by Screen</string>
+    <string name="split_search_settings">Настройки Разделённого Поиска</string>
+    <string name="setting_title_split_search_setting">Настройка Разделённого Поиска</string>
+    <string name="setting_summary_split_search_setting">Настроить поиск и открытие результатов в режиме разделённого экрана</string>
+    <string name="description_split_screen_string_pattern">Пользовательский URL для поиска с %s в качестве позиции ключевого слова</string>
+    <string name="description_split_screen_title">Введите название, которое будет отображаться как заголовок контекстного меню</string>
+    <string name="send_to_remote_terminate">Остановить удалённый поиск текста</string> <!-- Need context -->
+    <string name="receive_link_terminate">Остановить получение ссылки</string>
+    <string name="setting_title_search_in_same_tab">Вкладка для поиска из приложений</string>
+    <string name="setting_summary_search_in_same_tab">Использовать ту же вкладку для поиска из приложений</string>
+    <string name="move_to_background">Свернуть</string>
+    <string name="setting_title_gpt_prompt_for_web_page">Запрос для полного содержимого веб-страницы</string> <!-- Need context-->
+    <string name="setting_summary_gpt_prompt_for_web_page">Введите запрос, при котором будет обработано полное содержание страницы (например: \"Изложи содежание страницы в 300 слов:\")</string>
+    <string name="setting_title_next_tab">Показывать Следующую Вкладку</string>
+    <string name="setting_summary_next_tab">Показывать следующую вкладку при закрытии предыдущей (в противном случае показывать предыдущую)</string>
+    <string name="setting_title_gpt_action_list">Определение команд ИИ</string>
+    <string name="setting_summary_gpt_action_list">Вы можете определить запросы для разных команд ИИ</string>
+    <string name="gpt_actions_title">Команды ИИ</string>
+    <string name="text_select">Выделить текст</string>
+    <string name="show_context_menu_icons">Показывать иконки в меню Команд</string>
+    <string name="setting_summary_show_context_menu_icons">Вы можете включить / выключить показ иконок в меню Команд для упрощения восприятия</string>
+    <string name="show_history_thumbnail_grid">Показывать миниатюры истории в адресной строке</string>
+    <string name="setting_summary_show_history_thumbnail_grid">При открытии адресной строки отображается один значок на домен в сетке; подсказки появляются во время ввода</string>
+    <string name="use_it_on_tts">Использовать OpenAI TTS Api</string>
+    <string name="setting_summary_use_gpt_for_tts">Использовать OpenAI API, чтобы считывать информацию со страницы</string>
+    <string name="highlight">Выделить</string>
+    <string name="menu_highlights">Выделения</string>
+    <string name="articles">Сохранённые статьи</string>
+    <string name="highlights">Выделения</string>
+    <string name="menu_invert_color">Инвертировать цвета</string>
+    <string name="setting_title_highlight_style">Стиль выделения</string>
+    <string name="setting_summary_highlight_style">Вы можете выбрать стиль выделения текста</string>
+    <string name="underline">Подчёркнутый</string>
+    <string name="yellow">Жёлтый</string>
+    <string name="green">Зелёный</string>
+    <string name="blue">Синий</string>
+    <string name="pink">Розовый</string>
+    <string name="setting_title_use_custom_gpt_url">Использовать альтернативный сервер</string>
+    <string name="setting_summary_use_custom_gpt_url">Использовать другой адрес API сервера</string>
+    <string name="setting_title_custom_gpt_url">Пользовательский сервер OpenAI</string>
+    <string name="setting_summary_custom_gpt_url">Вы можете вставить сюда адрес альтернативного сервера OpenAI</string>
+    <string name="setting_title_enable_inplace_translate">Переводить параграфы в текущей вкладке</string>
+    <string name="setting_summary_enable_inplace_translate">Показывать перевод параграфов в текущей или новой вкладке</string>
+    <string name="setting_title_show_bookmarks_input_bar">Показывать закладки при вводе в адресную строку</string>
+    <string name="setting_summary_show_bookmarks_input_bar">Показывать совпадающие закладки при вводе в адресную строку</string>
+    <string name="setting_tts_locale">Язык TTS</string>
+    <string name="setting_title_external_search_pop">Использовать всплывающее уведомление для события PROCESS_TEXT</string>
+    <string name="setting_summary_external_search_pop">Выполнять поиск в виде всплывающего словаря (хорошо подходит для интеграций в качестве словаря с приложениями для ридеров)</string>
+    <string name="cannot_save_epub">Что-то пошло не так в процессе сохранения EPUB. Пожалуйста, повторите попытку позже</string>
+    <string name="deepl_translate">DeepL</string>
+    <string name="mincho_ja">Mincho(JA)</string>
+    <string name="gamja_flower_ko">Gamja Flower(KO)</string>
+    <string name="setting_summary_use_gemini">Использовать модель Google Gemini</string>
+    <string name="setting_title_gemini_key">API-ключ Gemini</string>
+    <string name="setting_summary_gemini_key">Вставьте сюда API-ключ Gemini</string>
+    <string name="setting_title_other_model_name">Название альтернативной модели</string>
+    <string name="setting_summary_other_model_name">Вставьте сюда имя модели для альтернативного сервера</string>
+    <string name="setting_title_gemini_model_name">Название модели Gemini</string>
+    <string name="setting_summary_gemini_model_name">Вставьте сюда имя модели Gemini (модель по умолч.: gemini-3.5-flash-lite)</string>
+    <string name="setting_title_gemini_transcribe_model_name">Модель Gemini для транскрипции</string>
+    <string name="setting_summary_gemini_transcribe_model_name">Модель для расшифровки видео без субтитров; должна принимать видео на вход (по умолчанию: gemini-3.5-flash)</string>
+    <string name="setting_title_gpt_query_list">История результатов ИИ</string>
+    <string name="setting_summary_gpt_query_list">Сохранённая история результатов ИИ</string>
+    <string name="select_sentence">Выбрать предложение</string>
+    <string name="select_paragraph">Выбрать параграф</string>
+    <string name="setting_app_locale">Язык приложения</string>
+    <string name="setting_summary_app_locale">Выберите язык интерфейса</string>
+    <string name="drag_to_reorder">Перетащите, чтобы переупорядочить закладки</string>
+    <string name="toolbar_time">Текущее время</string>
+    <string name="setting_title_disable_long_press_toucharea">Отключить долгое нажатие по области касания</string>
+    <string name="setting_summary_disable_long_press_toucharea">Ничего не делать при долгом нажатии на область касания</string>
+    <string name="expand_space">Увеличить отступы</string> <!-- Find this string to understand context -->
+    <string name="open_epub">Открыть EPUB файл</string>
+    <string name="setting_title_enable_web_cache">Кэшировать сайты</string>
+    <string name="setting_summary_enabling_web_cache">Кеширование позволяет загружать сайты быстрее</string>
+    <string name="key_page_up">Send PageUp Key</string> <!-- Need Context -->
+    <string name="key_page_down">Send PageDown Key</string>
+    <string name="key_left">Send Left Key</string>
+    <string name="key_right">Send Right Key</string>
+    <string name="touch_aciton_settings">Дополнительные настройки</string>
+    <string name="setting_title_touch_area_actions">Действия по нажатию на область касаний</string>
+    <string name="setting_touch_up_click">Действие по нажатию кнопки Вверх</string>
+    <string name="setting_touch_up_long_click">Up long click action</string>
+    <string name="setting_touch_down_click">Down click action</string>
+    <string name="setting_touch_down_long_click">Down long click action</string>
+    <string name="setting_tts_type">Движок TTS</string>
+    <string name="setting_tts_voice">Голос</string>
+    <string name="system_settings">Системные настройки</string>
+    <string name="other_voices">Другие голоса…</string>
+    <string name="added_to_read_list">Добавлено в список для чтения</string>
+    <string name="tts_type_gpt">OpenAI</string>
+    <string name="tts_type_etts">ReadAloud</string>
+    <string name="tts_type_system">Встроенный</string>
+    <string name="toolbar_icons">Иконки панели инструментов</string>
+    <string name="toolbar_icons_description">Упорядочить иконки панели инструментов</string>
+    <string name="gesture_on_floating_button">Жесты плавающей кнопки</string>
+    <string name="openai">OpenAI</string>
+    <string name="openai_compatible_server">Совместимый сервер OpenAI</string>
+    <string name="google_gemini">Google Gemini</string>
+    <string name="vertical_line">Vertical line</string>
+    <string name="setting_title_translation_style">Translation text block style</string>
+    <string name="setting_summary_translation_style">Choose the style you like for paragraph translation</string>
+    <string name="gray">Gray</string>
+    <string name="bold">Bold</string>
+    <string name="deepl_translate_by_paragraph">Deepl by Paragraph</string>
+    <string name="dialog_message_remove_highlight">Remove highlight?</string>
+    <string name="setting_title_toolbar_position">Расположение панели инструментов</string>
+    <string name="toolbar_position_bottom">Внизу</string>
+    <string name="toolbar_position_top">Вверху</string>
+    <string name="toolbar_position_left">Слева</string>
+    <string name="toolbar_position_right">Справа</string>
+    <string name="select_font_folder">Выбрать папку шрифтов</string>
+    <string name="change_folder">Изменить папку</string>
+    <string name="search_fonts">Поиск шрифтов…</string>
+    <string name="no_fonts_found">В этой папке шрифты не найдены</string>
+    <string name="font_preview_text">АаБбВв 123</string>
+    <string name="eink_image_adjustment">Оптимизация изображений для E-ink</string>
+    <string name="eink_image_adjustment_summary">Настройка веб-изображений (JPEG/PNG/WebP) для лучшего отображения на E-ink</string>
+    <string name="eink_image_off">Выкл.</string>
+    <string name="audio_only_mode">Только аудио</string>
+    <string name="chat_with_web">Чат со страницей</string>
+    <string name="custom_scale">Пользовательский масштаб шрифта</string>
+    <string name="custom_scale_desc">Введите желаемый масштаб шрифта (%)</string>
+    <string name="dashed_border">Пунктирная рамка</string>
+    <string name="eink_image_10">10%</string>
+    <string name="eink_image_100">100%</string>
+    <string name="eink_image_mode_deep">Глубокий (дизеринг)</string>
+    <string name="eink_image_mode_fast">Быстрый (CSS-фильтр)</string>
+    <string name="eink_image_30">30%</string>
+    <string name="eink_image_50">50%</string>
+    <string name="eink_image_70">70%</string>
+    <string name="gemini_translate_by_paragraph">Gemini по параграфам</string>
+    <string name="gpt_action_drag_handle">Перетащите для изменения порядка команд ИИ</string>
+    <string name="gpt_scope">Область действия</string>
+    <string name="gpt_scope_text_selection">Выделенный текст</string>
+    <string name="gpt_scope_whole_page">Вся страница</string>
+    <string name="iansui_tc">iansui(TC)</string>
+    <string name="instapaper_create_account">Создать аккаунт</string>
+    <string name="instapaper_password_hint">Пароль</string>
+    <string name="instapaper_username_hint">Имя пользователя или Email</string>
+    <string name="menu_epub">EPUB</string>
+    <string name="menu_instapaper">Instapaper</string>
+    <string name="menu_summarize">Резюмировать</string>
+    <string name="no_saved_pages">Сохранённых страниц пока нет</string>
+    <string name="none">Нет</string>
+    <string name="openai_translate_by_paragraph">OpenAI по параграфам</string>
+    <string name="page_ai">ИИ для страницы</string>
+    <string name="page_ai_action_title">ИИ-действия для страницы</string>
+    <string name="read_from_here">Читать отсюда</string>
+    <string name="reader_toolbar">Настройка панели чтения</string>
+    <string name="saved_pages">Сохранённые страницы</string>
+    <string name="sc_disable_adblock_disabled">Без AdBlock</string>
+    <string name="sc_disable_adblock_long">Без AdBlock</string>
+    <string name="sc_disable_adblock_short">Без AdBlock</string>
+    <string name="self_hosted">Свой сервер</string>
+    <string name="setting_floating_button_long_click">Долгое нажатие</string>
+    <string name="setting_summary_enable_url_drag_to_action">Удерживайте URL и перетащите к нужному действию</string>
+    <string name="setting_summary_gpt_audio_model_name">Доступные варианты: tts-1 (по умолчанию), tts-1-hd, gpt-4o-mini-tts</string>
+    <string name="setting_summary_gpt_prompt_for_tts">Инструкции для модели gpt-4o-mini-tts</string>
+    <string name="setting_summary_search_suggestion">При вводе показывать поисковые подсказки</string>
+    <string name="setting_summary_summary_gpt_type">Выберите движок ИИ для суммаризации содержимого</string>
+    <string name="setting_summary_text_wrap_reflow">Перестраивать текст при масштабировании</string>
+    <string name="setting_summary_web_processing_gpt_type">Выберите движок для обработки веб-контента</string>
+    <string name="setting_summary_zoom_in_custom_view">Разрешить масштабирование двумя пальцами в полноэкранном режиме (по умолч.: выкл.)</string>
+    <string name="setting_title_enable_url_drag_to_action">Быстрое действие по URL</string>
+    <string name="setting_title_gpt_audio_model_name">Название модели OpenAI TTS</string>
+    <string name="setting_title_gpt_prompt_for_tts">Инструкции для аудиовывода</string>
+    <string name="setting_title_remote_query">Действие удалённого запроса</string>
+    <string name="setting_title_search_suggestion">Поисковые подсказки</string>
+    <string name="setting_title_text_wrap_reflow">Перенос текста при масштабировании</string>
+    <string name="setting_title_use_gemini">Использовать Google Gemini</string>
+    <string name="setting_title_zoom_in_custom_view">Масштабирование в полноэкранном режиме</string>
+    <string name="summary_gpt_type">Движок ИИ для суммаризации</string>
+    <string name="toast_save_page_failed">Не удалось сохранить страницу</string>
+    <string name="toast_saved_page">Страница сохранена. Удерживайте эту иконку для просмотра списка.</string>
+    <string name="toc_delete">Удалить</string>
+    <string name="url_empty">URL пуст</string>
+    <string name="volume_page_turn_paused">Перелистывание кнопками громкости приостановлено на 5 секунд</string>
+    <string name="volume_page_turn_resumed">Перелистывание кнопками громкости возобновлено</string>
+    <string name="volume_double_click_back">Двойное нажатие — назад</string>
+    <string name="volume_double_click_back_summary">Дважды нажмите клавишу громкости, чтобы вернуться назад; одиночное нажатие перелистывает страницу с небольшой задержкой. Требуется перелистывание страниц клавишами громкости.</string>
+    <string name="web_content_processing">Обработка веб-контента</string>
+    <string name="web_processing_gpt_type">Движок ИИ для чата со страницей</string>
+    <string name="setting_title_default_ai_engine">Движок ИИ по умолчанию</string>
+    <string name="setting_title_reasoning">Усилие рассуждения</string>
+    <string name="setting_summary_reasoning">Усилие размышления для запросов ИИ; каждое действие ИИ может переопределить его</string>
+    <string name="reasoning_model_default">По умолчанию модели</string>
+    <string name="reasoning_off">Выкл.</string>
+    <string name="reasoning_low">Низкое</string>
+    <string name="reasoning_medium">Среднее</string>
+    <string name="reasoning_high">Высокое</string>
+    <string name="site_force_viewport_width">Принудительная ширина viewport (px)</string>
+    <string name="site_force_viewport_width_hint">Используйте, только если desktop UA недостаточно</string>
+    <string name="site_settings_scope">Применить к</string>
+    <string name="site_settings_scope_whole_site">Весь сайт</string>
+    <string name="site_settings_other_rules">Другие правила для этого сайта</string>
+    <string name="site_settings_inherited_from">из %1$s</string>
+    <string name="site_settings_remove_rule">Удалить правило</string>
+    <string name="site_rule_part_off">%1$s (выкл.)</string>
+    <string name="site_settings_reset_to_inherited">Сбросить всё на унаследованное</string>
+    <string name="setting_title_site_rules">Настроенные сайты</string>
+    <string name="setting_summary_site_rules">Просматривайте, изменяйте и удаляйте настройки сайтов, не открывая каждый сайт</string>
+    <string name="site_rules_empty_hint">Здесь отображаются настройки, сохранённые через меню «Настройки сайта» на странице</string>
+    <string name="site_rules_no_overrides">Нет переопределений</string>
+    <string name="site_rules_delete_confirm">Удалить все настройки для %1$s?</string>
+    <string name="site_rules_delete_all_confirm">Удалить настройки всех сайтов?</string>
+    <string name="setting_title_gdrive_sync">Синхронизация с Google Диском</string>
+    <string name="setting_summary_gdrive_sync">Резервное копирование и восстановление данных приложения в вашем Google Диске</string>
+    <string name="drive_upload_backup">Загрузить резервную копию на Google Диск</string>
+    <string name="drive_restore_backup">Восстановить резервную копию от %s</string>
+    <string name="drive_sign_out">Выйти (%s)</string>
+    <string name="drive_sign_in_failed">Не удалось войти в Google</string>
+    <string name="drive_not_configured">В этой сборке не настроен клиент Google OAuth</string>
+    <string name="gemini_transcribing_note">Субтитры не найдены. Видео расшифровывается с помощью Gemini… это может занять несколько минут.</string>
+    <string name="video_transcription_failed">Не удалось расшифровать видео: %1$s</string>
+    <string name="page_crashed_reloading">Страница аварийно завершилась. Перезагрузка…</string>
+    <string name="chat_no_web_content">На этой странице нет читаемого содержимого для чата</string>
+    <string name="setting_test_connection">Проверить подключение</string>
+    <string name="setting_summary_test_connection">Отправляет небольшой тестовый запрос с указанным выше ключом и моделью</string>
+    <string name="test_connection_testing">Проверка…</string>
+    <string name="test_connection_success">Подключение ОК (%1$s)</string>
+    <string name="test_connection_failed">Ошибка подключения: %1$s</string>
+    <string name="setting_title_ui_theme">Тема</string>
+    <string name="theme_section_color">Цвет</string>
+    <string name="setting_summary_ui_theme">Акцентный цвет для кнопок, рамок и диалогов</string>
+    <string name="setting_title_border">Рамка</string>
+    <string name="setting_title_fill">Заливка</string>
+    <string name="invert_color_keep_images">Не инвертировать изображения</string>
+</resources>
