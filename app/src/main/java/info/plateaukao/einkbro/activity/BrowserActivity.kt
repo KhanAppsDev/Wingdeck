@@ -857,7 +857,10 @@ open class BrowserActivity : FragmentActivity(), BrowserController {
 
     override fun openBookmarkPage() = bookmarkActionsDelegate.openBookmarkPage()
 
+    private val wingPanel by lazy { info.plateaukao.einkbro.wing.WingPanel(this, this) }
+
     override fun updateTitle(title: String?) {
+        wingPanel.setTitle(title)
         updateTitle()
         // Persist resolved titles (also for background tabs) so the next session can
         // show them without reloading the pages
@@ -967,6 +970,7 @@ open class BrowserActivity : FragmentActivity(), BrowserController {
 
     override fun onResume() {
         super.onResume()
+        wingPanel.start()
         displayConfigDelegate.onResume()
         if (config.restartChanged) { config.restartChanged = false; dialogManager.showRestartConfirmDialog() }
         statusbarViewController.refresh()
@@ -1005,6 +1009,7 @@ open class BrowserActivity : FragmentActivity(), BrowserController {
 
     override fun onPause() {
         super.onPause()
+        wingPanel.stop()
         actionModeDelegate.onPause()
         if (!config.browser.continueMedia && !isMeetPipCriteria() && browserState.isWebViewInitialized) ebWebView.pauseTimers()
     }
