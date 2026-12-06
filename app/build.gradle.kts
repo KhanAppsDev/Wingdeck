@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
 }
@@ -6,12 +8,12 @@ plugins {
 // script can ask the phone "do you already have this exact build?" and skip build/install.
 // tools/wingdeck.py computes the same value (sha1 over these files, sorted by path).
 val sourceFingerprint: String = run {
-    val md = java.security.MessageDigest.getInstance("SHA-1")
+    val md = MessageDigest.getInstance("SHA-1")
     val files = fileTree("src").files + file("build.gradle.kts") + file("proguard-rules.pro")
     files.filter { it.isFile }
         .sortedBy { it.relativeTo(projectDir).invariantSeparatorsPath }
         .forEach { md.update(it.readBytes()) }
-    md.digest().joinToString("") { "%02x".format(it) }.take(8)
+    md.digest().joinToString("") { b -> "%02x".format(b) }.take(8)
 }
 
 android {
