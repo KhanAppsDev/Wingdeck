@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+tools/shots/
+tools/logs/
+tools/test-results.json
+tools/probe-report.json
+tools/.build-stamp.json
+tools/.seen-update
+tools/update-source.json

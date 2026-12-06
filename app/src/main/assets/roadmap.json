@@ -1,0 +1,43 @@
+{
+  "updated": "2026-12-05",
+  "phases": [
+    {
+      "name": "Foundations",
+      "items": [
+        {"title": "Phone talks to the PC", "status": "done"},
+        {"title": "Build tools working (Gradle 9.4, Android plugin 9.2)", "status": "done"},
+        {"title": "Second-screen test", "auto": "probe"},
+        {"title": "Swivel angles calibrated", "auto": "calibration"},
+        {"title": "All 7 states signed off on the phone (Coach)", "auto": "coach"},
+        {"title": "Button window + Get updates on the PC", "status": "done"},
+        {"title": "On-phone Coach and project progress", "status": "done"}
+      ]
+    },
+    {
+      "name": "Calculator",
+      "items": [
+        {"title": "Shared posture framework moved into its own library", "status": "next"},
+        {"title": "Calculator: 7 posture layouts", "status": "next"},
+        {"title": "Calculator: history, conversions, graphing", "status": "later"}
+      ]
+    },
+    {
+      "name": "Launcher v2",
+      "items": [
+        {"title": "Small-screen deck as an overlay (works over other apps)", "status": "later"},
+        {"title": "Media controls for any app (YouTube, Spotify…)", "status": "later"},
+        {"title": "Quick replies from notifications", "status": "later"},
+        {"title": "Per-app posture profiles", "status": "later"},
+        {"title": "Deck favourites learned from your app use", "auto": "learning"}
+      ]
+    },
+    {
+      "name": "Later apps",
+      "items": [
+        {"title": "GBA emulator (Lemuroid fork)", "status": "later"},
+        {"title": "Browser", "status": "later"},
+        {"title": "Notes", "status": "later"}
+      ]
+    }
+  ]
+}
