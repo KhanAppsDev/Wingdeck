@@ -30,10 +30,11 @@ import android.widget.TextView
 import android.widget.Toast
 
 /**
- * The launcher. Main display gets a text-only app grid whose shape follows the posture;
- * the secondary display gets a [SecondaryPresentation] panel chosen per posture.
+ * The launcher. Main display: wallpaper, clock, icon grid, dock, search pill and a swipe-up
+ * drawer, arranged per posture. Secondary display: a [SecondaryPresentation] panel per posture
+ * (or the Coach's controls while it's running).
  */
-class HomeActivity : Activity(), DeckActions, CoachHost {
+class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
 
     private lateinit var cfg: Config
     private lateinit var engine: PostureEngine
@@ -41,7 +42,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
     private var apps: List<AppEntry> = emptyList()
     private var posture: Posture = Posture.CLOSED
     private var presentation: SecondaryPresentation? = null
-    private var grid: GridView? = null
+    private lateinit var drawer: AppDrawer
     private var started = false
 
     private val audio by lazy { getSystemService(AudioManager::class.java) }
@@ -60,6 +61,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
         super.onCreate(savedInstanceState)
         cfg = Config(this)
         coach = Coach(this, cfg, this)
+        drawer = AppDrawer(this, cfg, this)
         engine = PostureEngine(this, cfg) { p, src, ms -> onPosture(p, src, ms) }
 
         registerReceiver(debugReceiver, IntentFilter().apply {
@@ -72,7 +74,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
         setupTorch()
         loadApps()
         engine.start()
-        if (intent?.getBooleanExtra("coach", false) == true) { coach.start(); renderMain() }
+        if (intent?.getBooleanExtra("coach", false) == true) { coach.start(); rerender() }
         Log.i(TAG, "WDREADY version=${BuildConfig.VERSION_NAME} ${engine.debugState()}")
     }
 
@@ -106,12 +108,14 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.getBooleanExtra("coach", false)) { coach.start(); renderMain(); return }
-        grid?.smoothScrollToPosition(0) // Home pressed while already home
+        if (intent.getBooleanExtra("coach", false)) { coach.start(); rerender(); return }
+        drawer.close() // Home pressed while already home: back to the home page
     }
 
-    @Deprecated("Launcher swallows Back")
-    override fun onBackPressed() { /* stay home */ }
+    @Deprecated("Launcher handles Back itself")
+    override fun onBackPressed() {
+        if (drawer.isOpen) drawer.close() // otherwise stay home
+    }
 
     // --- Posture handling ----------------------------------------------------------------
 
@@ -134,53 +138,92 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
     private fun renderMain() {
         val pad = Ui.dp(this, cfg.int("padding"))
         val accent = Ui.accent(cfg)
-        val g = buildGrid(if (posture == Posture.CLOSED) 1 else cfg.int("columns").coerceIn(1, 8))
-        grid = g
-
+        val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val cols = if (landscape) cfg.int("columns").coerceIn(3, 10) else cfg.int("columnsPortrait").coerceIn(3, 7)
+        val dockApps = AppRepository.dock(this, apps, cfg)
+        val homeApps = AppRepository.home(apps, cfg, dockApps, cols * if (landscape) 2 else 4)
         val stripSide = when (posture) {
             Posture.LEFT, Posture.RIGHT -> cfg.str("strip_${posture.name}")
             else -> "none"
         }
 
-        val root: View = if (stripSide == "start" || stripSide == "end") {
+        val content: View = if (stripSide == "start" || stripSide == "end") {
+            // ⊢ / ⊣: clock + vertical dock on one side, icon grid on the other.
             val strip = Ui.vertical(this, pad).apply {
-                gravity = Gravity.CENTER
-                addView(Ui.clock(context, 56f), Ui.lp(Ui.WRAP))
-                addView(Ui.date(context, 18f, accent), Ui.lp(Ui.WRAP))
-                addView(badge(accent), Ui.lp(Ui.WRAP))
+                gravity = Gravity.CENTER_HORIZONTAL
+                addView(Ui.clock(context, 52f).apply { setShadowLayer(8f, 0f, 2f, 0x99000000.toInt()) }, Ui.lp(Ui.WRAP))
+                addView(Ui.date(context, 16f, accent), Ui.lp(Ui.WRAP))
                 addView(actions(accent), Ui.lp(Ui.WRAP))
+                addView(Icons.dock(context, cfg, this@HomeActivity, dockApps, vertical = true), Ui.lp(Ui.WRAP, 0, 1f))
             }
             LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 setPadding(pad, pad, pad, pad)
-                val stripLp = Ui.lp(0, Ui.MATCH, 1f)
-                val gridLp = Ui.lp(0, Ui.MATCH, 3f)
-                if (stripSide == "start") { addView(strip, stripLp); addView(g, gridLp) }
-                else { addView(g, gridLp); addView(strip, stripLp) }
+                val grid = Icons.grid(context, cfg, this@HomeActivity, homeApps, cols)
+                if (stripSide == "start") {
+                    addView(strip, Ui.lp(0, Ui.MATCH, 1f)); addView(grid, Ui.lp(0, Ui.MATCH, 3f))
+                } else {
+                    addView(grid, Ui.lp(0, Ui.MATCH, 3f)); addView(strip, Ui.lp(0, Ui.MATCH, 1f))
+                }
             }
         } else {
             Ui.vertical(this, pad).apply {
-                addView(header(accent), Ui.lp())
-                addView(g, Ui.lp(Ui.MATCH, 0, 1f))
+                addView(header(accent, landscape), Ui.lp())
+                addView(Icons.grid(context, cfg, this@HomeActivity, homeApps, cols), Ui.lp(Ui.MATCH, 0, 1f))
+                if (landscape) {
+                    // Landscape: search pill and dock share the bottom row.
+                    addView(LinearLayout(context).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        gravity = Gravity.CENTER_VERTICAL
+                        addView(searchPill(), Ui.lp(0, Ui.WRAP, 1f))
+                        addView(Icons.dock(context, cfg, this@HomeActivity, dockApps), Ui.lp(0, Ui.WRAP, 1.6f).apply {
+                            leftMargin = Ui.dp(context, 12)
+                        })
+                    }, Ui.lp())
+                } else {
+                    addView(searchPill(), Ui.lp().apply { bottomMargin = Ui.dp(context, 10) })
+                    addView(Icons.dock(context, cfg, this@HomeActivity, dockApps), Ui.lp())
+                }
             }
         }
-        root.setBackgroundColor(Color.BLACK)
-        val frame = android.widget.FrameLayout(this)
-        frame.addView(root)
+
+        val frame = HomeFrame(this, onSwipeUp = { drawer.open() }, onSwipeDown = { drawer.close() })
+        // Soft top/bottom shading so text and icons read on any wallpaper.
+        frame.background = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(0x66000000, 0x00000000, 0x00000000, 0x88000000.toInt()))
+        frame.addView(content)
+        drawer.build(apps, if (landscape) (cols + 1).coerceAtMost(9) else cols)
+        (drawer.view.parent as? ViewGroup)?.removeView(drawer.view)
+        frame.addView(drawer.view)
         coach.attach(frame)
         setContentView(frame)
     }
 
-    private fun header(accent: Int): View = LinearLayout(this).apply {
+    private fun header(accent: Int, landscape: Boolean): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.BOTTOM
-        setPadding(0, 0, 0, Ui.dp(context, 12))
-        addView(Ui.clock(context, if (posture == Posture.CLOSED) 64f else 44f), Ui.lp(Ui.WRAP))
+        setPadding(Ui.dp(context, 6), Ui.dp(context, if (landscape) 4 else 24), 0, Ui.dp(context, 12))
+        addView(Ui.clock(context, if (landscape) 40f else 68f).apply {
+            setShadowLayer(10f, 0f, 2f, 0x99000000.toInt())
+        }, Ui.lp(Ui.WRAP))
         addView(Ui.date(context, 16f, accent).apply {
-            setPadding(Ui.dp(context, 12), 0, 0, Ui.dp(context, 8))
+            setShadowLayer(6f, 0f, 1f, 0x99000000.toInt())
+            setPadding(Ui.dp(context, 12), 0, 0, Ui.dp(context, 10))
         }, Ui.lp(0, Ui.WRAP, 1f))
         addView(actions(accent), Ui.lp(Ui.WRAP))
         addView(badge(accent), Ui.lp(Ui.WRAP))
+    }
+
+    /** "Search apps" pill: opens the drawer with the keyboard ready. */
+    private fun searchPill(): View = Ui.text(this, "⌕   Search apps", 15f, 0xDDFFFFFF.toInt()).apply {
+        val ph = Ui.dp(context, 18); val pv = Ui.dp(context, 12)
+        setPadding(ph, pv, ph, pv)
+        background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = Ui.dp(context, 24).toFloat(); setColor(0x33FFFFFF)
+        }
+        isClickable = true
+        setOnClickListener { drawer.open(focusSearch = true) }
     }
 
     /** "Coach" and "Progress" buttons in the header. */
@@ -190,15 +233,14 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
             val ph = Ui.dp(context, 10); val pv = Ui.dp(context, 6)
             setPadding(ph, pv, ph, pv)
             background = android.graphics.drawable.GradientDrawable().apply {
-                cornerRadius = Ui.dp(context, 14).toFloat(); setColor(0xFF1D2B38.toInt())
+                cornerRadius = Ui.dp(context, 14).toFloat(); setColor(0x661D2B38)
             }
             isClickable = true
             setOnClickListener { onClick() }
         }
         val lp = { LinearLayout.LayoutParams(Ui.WRAP, Ui.WRAP).apply { setMargins(Ui.dp(context, 4), 0, Ui.dp(context, 4), Ui.dp(context, 8)) } }
         addView(pill(if (coach.visible) "Coach ✓" else "Coach") {
-            if (coach.visible) coach.close() else coach.start()
-            renderMain()
+            if (coach.visible) coach.close() else { coach.start(); rerender() }
         }, lp())
         addView(pill("Progress") { openProgress() }, lp())
     }
@@ -209,29 +251,31 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
         setPadding(0, 0, 0, Ui.dp(context, 8))
     }
 
-    private fun buildGrid(columns: Int): GridView = GridView(this).apply {
-        numColumns = columns
-        isVerticalScrollBarEnabled = false
-        selector = android.graphics.drawable.ColorDrawable(0x22FFFFFF)
-        adapter = AppAdapter()
-        setOnItemClickListener { _, _, pos, _ -> launch(apps[pos]) }
-        setOnItemLongClickListener { _, _, pos, _ ->
-            startOnMain(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${apps[pos].pkg}")))
-            true
-        }
-    }
-
-    private inner class AppAdapter : BaseAdapter() {
-        override fun getCount() = apps.size
-        override fun getItem(position: Int) = apps[position]
-        override fun getItemId(position: Int) = position.toLong()
-        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-            val tv = (convertView as? TextView) ?: Ui.text(this@HomeActivity, "", cfg.int("textSize").toFloat()).apply {
-                val v = Ui.dp(context, 10)
-                setPadding(Ui.dp(context, 4), v, Ui.dp(context, 4), v)
+    /** Long-press menu on any icon: pin/unpin on home, add/remove from dock, app info. */
+    override fun showAppMenu(anchor: View, app: AppEntry) {
+        val dockNow = AppRepository.dock(this, apps, cfg).map { it.pkg }
+        val landscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val cols = if (landscape) cfg.int("columns") else cfg.int("columnsPortrait")
+        val homeNow = AppRepository.home(apps, cfg, AppRepository.dock(this, apps, cfg), cols * 4).map { it.pkg }
+        val onHome = app.pkg in homeNow
+        val inDock = app.pkg in dockNow
+        android.widget.PopupMenu(this, anchor).apply {
+            menu.add(0, 1, 0, if (onHome) "Remove from home" else "Pin to home")
+            menu.add(0, 2, 1, if (inDock) "Remove from dock" else "Add to dock")
+            menu.add(0, 3, 2, "App info")
+            setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    1 -> cfg.setList("home", if (onHome) homeNow - app.pkg else homeNow + app.pkg)
+                    2 -> cfg.setList("dock", if (inDock) dockNow - app.pkg else (dockNow + app.pkg).takeLast(5))
+                    3 -> startOnMain(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.pkg}")))
+                }
+                if (item.itemId != 3) {
+                    Feedback.log(this@HomeActivity, "pin", posture, "app" to app.pkg, "action" to item.title.toString())
+                    rerender()
+                }
+                true
             }
-            tv.text = apps[position].label
-            return tv
+            show()
         }
     }
 
@@ -239,16 +283,27 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
 
     /** Returns a short status string for the log: panel name, "none", or "blocked:<reason>". */
     private fun renderSecondary(): String {
+        val display = if (started) engine.secondaryDisplay() else null
+        val panel = when {
+            !started -> null
+            display == null -> null
+            coach.wantsSecondary() -> "coach"
+            !posture.swivelled ->
+                if (cfg.str("secondaryWhenClosed") == "clock" && display?.state == Display.STATE_ON) "clockOnly" else null
+            else -> cfg.str("panel_${posture.name}")
+        }
+        // The coach panel stays up between taps (the coach redraws its own contents).
+        val current = presentation
+        if (panel == "coach" && current != null && current.panelName == "coach" && current.isShowing &&
+            current.display.displayId == display?.displayId) return "coach"
         dismissSecondary()
         if (!started) return "paused"
-        val display = engine.secondaryDisplay() ?: return "none"
-        val panel = if (!posture.swivelled) {
-            if (cfg.str("secondaryWhenClosed") == "clock" && display.state == Display.STATE_ON) "clockOnly"
-            else return "off"
-        } else cfg.str("panel_${posture.name}")
+        if (display == null) return "none"
+        if (panel == null) return "off"
 
         return try {
-            SecondaryPresentation(this, display, panel, cfg, apps, this).also { it.show(); presentation = it }
+            SecondaryPresentation(this, display, panel, cfg, apps, this) { root -> coach.bindSecondary(root) }
+                .also { it.show(); presentation = it }
             panel
         } catch (e: WindowManager.InvalidDisplayException) {
             Log.w(TAG, "WDSECONDARY blocked display=${display.displayId}: ${e.message}")
@@ -260,6 +315,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
     }
 
     private fun dismissSecondary() {
+        if (presentation?.panelName == "coach") coach.unbindSecondary()
         presentation?.let { runCatching { it.dismiss() } }
         presentation = null
     }
@@ -275,6 +331,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost {
 
     override fun launch(app: AppEntry) {
         cfg.bumpLaunch(app.pkg)
+        drawer.close()
         startOnMain(Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
             .setClassName(app.pkg, app.activity)

@@ -1,4 +1,4 @@
 {
-  "version": 8,
-  "notes": "Fixes the build error in v7 (build script import). Then: on-phone Coach, learning, project progress."
+  "version": 9,
+  "notes": "New Nova-style home (wallpaper, app icons, dock, swipe-up drawer with search, long-press to pin). Coach now puts its controls on the small screen when the phone is open."
 }

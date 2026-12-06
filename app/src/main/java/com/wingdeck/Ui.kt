@@ -78,6 +78,11 @@ object Ui {
         setPadding(padding, padding, padding, padding)
     }
 
+    /** Touch feedback for icon tiles: a soft white ripple in a rounded shape. */
+    fun ripple(ctx: Context): android.graphics.drawable.Drawable = android.graphics.drawable.RippleDrawable(
+        android.content.res.ColorStateList.valueOf(0x33FFFFFF), null,
+        GradientDrawable().apply { cornerRadius = dp(ctx, 16).toFloat(); setColor(Color.WHITE) })
+
     val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
     val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
     fun lp(w: Int = MATCH, h: Int = WRAP, weight: Float = 0f) = LinearLayout.LayoutParams(w, h, weight)

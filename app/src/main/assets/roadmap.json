@@ -10,7 +10,9 @@
         {"title": "Swivel angles calibrated", "auto": "calibration"},
         {"title": "All 7 states signed off on the phone (Coach)", "auto": "coach"},
         {"title": "Button window + Get updates on the PC", "status": "done"},
-        {"title": "On-phone Coach and project progress", "status": "done"}
+        {"title": "On-phone Coach and project progress", "status": "done"},
+        {"title": "Coach uses both screens (controls on the small screen)", "status": "done"},
+        {"title": "Nova-style home: wallpaper, icons, dock, swipe-up drawer, search, pinning", "status": "done"}
       ]
     },
     {

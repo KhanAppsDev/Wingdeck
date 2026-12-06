@@ -24,7 +24,12 @@ class Config(ctx: Context) {
         val DEFAULTS: LinkedHashMap<String, String> = linkedMapOf(
             "textSize" to "20",            // sp, main-screen app labels
             "padding" to "16",             // dp, outer padding on both screens
-            "columns" to "3",              // app columns on the main screen when swivelled
+            "columns" to "6",              // icon columns when the big screen is landscape
+            "columnsPortrait" to "4",      // icon columns when the big screen is portrait
+            "iconSize" to "54",            // dp
+            "labels" to "on",              // on | off — app names under icons
+            "dock" to "",                  // comma-separated packages (empty = phone/messages/browser/camera/gallery)
+            "home" to "",                  // comma-separated packages pinned to the home grid (empty = learned)
             "deckButton" to "72",          // dp, button height on the secondary screen
             "deckText" to "18",            // sp, button text on the secondary screen
             "debounceMs" to "250",         // ms a new angle must hold before switching
@@ -57,6 +62,9 @@ class Config(ctx: Context) {
     fun str(k: String): String = p.getString(k, null) ?: DEFAULTS[k] ?: ""
     fun int(k: String): Int = str(k).toIntOrNull() ?: (DEFAULTS[k]?.toIntOrNull() ?: 0)
     fun float(k: String): Float = str(k).toFloatOrNull() ?: (DEFAULTS[k]?.toFloatOrNull() ?: 0f)
+
+    fun list(k: String): List<String> = str(k).split(",").map { it.trim() }.filter { it.isNotEmpty() }
+    fun setList(k: String, v: List<String>) = set(k, v.distinct().joinToString(","))
 
     fun set(k: String, v: String) {
         if (v.isEmpty() || v == "default") p.edit().remove(k).apply() else p.edit().putString(k, v).apply()

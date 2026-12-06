@@ -401,9 +401,10 @@ def tweak(name):
     panel_row = (("6", "Small screen when closed (off/clock)", "secondaryWhenClosed") if name in CLOSED_STATES
                  else ("6", f"Small-screen panel for {SYMBOL[name]} ({'/'.join(PANELS)})", f"panel_{name}"))
     menu = [
-        ("1", "App text size (sp)", "textSize"),
+        ("1", "Icon size (dp)", "iconSize"),
         ("2", "Padding (dp)", "padding"),
-        ("3", "App columns when swivelled", "columns"),
+        ("3", "Icon columns, landscape screen", "columns"),
+        ("3p", "Icon columns, portrait screen", "columnsPortrait"),
         ("4", "Deck button height (dp)", "deckButton"),
         ("5", "Deck button text (sp)", "deckText"),
         panel_row,

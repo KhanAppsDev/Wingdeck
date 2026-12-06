@@ -35,13 +35,18 @@ class SecondaryPresentation(
     private val cfg: Config,
     private val apps: List<AppEntry>,
     private val actions: DeckActions,
+    /** For panel "coach": the coach builds its controls into this screen. */
+    private val coachBinder: ((LinearLayout) -> Unit)? = null,
 ) : Presentation(owner, display) {
+
+    val panelName get() = panel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val pad = Ui.dp(context, cfg.int("padding"))
         val root = Ui.vertical(context, pad).apply { setBackgroundColor(Color.BLACK) }
         when (panel) {
+            "coach" -> coachBinder?.invoke(root)
             "media" -> media(root)
             "nav" -> nav(root)
             "toggles" -> toggles(root)
