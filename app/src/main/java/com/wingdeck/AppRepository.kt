@@ -18,7 +18,7 @@ object AppRepository {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         return pm.queryIntentActivities(intent, 0)
             .asSequence()
-            .filter { it.activityInfo.packageName != ctx.packageName }
+            .filter { it.activityInfo.name != HomeActivity::class.java.name }
             .map { ri ->
                 AppEntry(ri.loadLabel(pm).toString(), ri.activityInfo.packageName, ri.activityInfo.name).also {
                     it.icon = runCatching { ri.loadIcon(pm) }.getOrNull()
@@ -71,7 +71,7 @@ object AppRepository {
         all.sortedWith(compareByDescending<AppEntry> { cfg.launches(it.pkg) }.thenBy { it.label.lowercase() })
 
     private val WELL_KNOWN = listOf(
-        "com.google.android.youtube", "com.android.chrome", "com.google.android.apps.maps",
+        "com.wingdeck", "com.google.android.youtube", "com.android.chrome", "com.google.android.apps.maps",
         "com.whatsapp", "com.reddit.frontpage", "com.microsoft.office.outlook", "com.microsoft.teams",
         "com.google.android.gm", "com.google.android.apps.photos", "com.spotify.music",
         "com.google.android.keep", "com.android.vending",

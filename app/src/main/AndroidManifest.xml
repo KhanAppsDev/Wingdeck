@@ -41,6 +41,21 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density"
             android:excludeFromRecents="true" />
 
+        <!-- WingCalc: first posture-aware app. Shows up as its own icon. -->
+        <activity
+            android:name=".calc.CalculatorActivity"
+            android:exported="true"
+            android:label="WingCalc"
+            android:theme="@style/WingDeckSolid"
+            android:taskAffinity="com.wingdeck.calc"
+            android:screenOrientation="unspecified"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- Project progress. Opened from the home screen; adb can open it too. -->
         <activity
             android:name=".ProgressActivity"

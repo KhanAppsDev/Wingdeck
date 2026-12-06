@@ -20,9 +20,10 @@
     {
       "name": "Calculator",
       "items": [
-        {"title": "Shared posture framework moved into its own library", "status": "next"},
-        {"title": "Calculator: 7 posture layouts", "status": "next"},
-        {"title": "Calculator: history, conversions, graphing", "status": "later"}
+        {"title": "Posture engine shared by launcher and apps", "status": "done"},
+        {"title": "WingCalc: 7 posture layouts (try it and send notes)", "status": "active"},
+        {"title": "WingCalc: history", "status": "done"},
+        {"title": "WingCalc: unit conversions and graphing", "status": "next"}
       ]
     },
     {

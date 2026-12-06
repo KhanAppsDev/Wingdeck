@@ -1050,6 +1050,14 @@ def cmd_coach(_):
         p.terminate()
     cmd_progress(None)
 
+def cmd_calc(_):
+    head("WINGCALC · opening the calculator on the phone")
+    ensure_app(False, set_home=False)
+    shell("am", "start", "-n", f"{PKG}/.calc.CalculatorActivity", check=False)
+    print("  Try it in each position: closed upright, closed sideways, open (T), open and turned (⊢ / ⊣).")
+    print("  The keys move between the two screens as you change how you hold it.")
+    print("  Anything you'd change: WingDeck home → ⚙ Settings → Tell Claude.")
+
 def cmd_progress(_):
     head("PROJECT PROGRESS")
     f = None
@@ -1072,7 +1080,7 @@ def cmd_progress(_):
             print(f"\n  {ph['name'].upper()}")
             for it in ph["items"]:
                 st = it.get("status", "auto")
-                print(f"   {icon.get(st, '◐')} {it['title']}" + ("  (live on phone)" if "auto" in it else ""))
+                print(f"   {icon.get(st, '◐')} {it['title']}" + ("  (see phone for live status)" if "auto" in it else ""))
     except Exception:
         pass
 
@@ -1208,6 +1216,7 @@ def main():
     sub.add_parser("status").set_defaults(fn=cmd_status)
     sub.add_parser("update", help="apply the newest WingDeck update").set_defaults(fn=cmd_update)
     sub.add_parser("coach", help="guided on-phone test").set_defaults(fn=cmd_coach)
+    sub.add_parser("calc", help="open WingCalc on the phone").set_defaults(fn=cmd_calc)
     sub.add_parser("progress", help="overall project progress").set_defaults(fn=cmd_progress)
     sub.add_parser("report", help="copy a report for Claude").set_defaults(fn=cmd_report)
     p = sub.add_parser("calibrate")

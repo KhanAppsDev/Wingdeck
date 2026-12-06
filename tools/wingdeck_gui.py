@@ -36,6 +36,9 @@ ACTIONS = [
         ("Project progress", "progress", "How far along everything is, and what's next"),
         ("Copy report for Claude", "report", "Puts your phone feedback + logs on the clipboard"),
     ]),
+    ("APPS", [
+        ("Open WingCalc on phone", "calc", "The calculator: keys move between screens as you turn the phone"),
+    ]),
     ("PHONE", [
         ("Status", "status", "What's installed, built and on the phone"),
         ("Check phone", "check", "Connection + displays"),
@@ -51,7 +54,6 @@ ACTIONS = [
     ("OTHER", [
         ("Back to LG launcher", "revert", "Undo WingDeck as home screen"),
         ("Release build", "deploy --release", "Optimised final build"),
-        ("Force rebuild", "deploy --force", "Only if something seems stuck"),
         ("Open logs folder", None, ""),
     ]),
 ]

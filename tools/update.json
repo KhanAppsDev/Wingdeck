@@ -1,4 +1,4 @@
 {
-  "version": 10,
-  "notes": "Small screen fixed (coach controls + deck now draw there, and the deck stays over other apps). Coach always starts at step 1 and has a Stop button. New Settings screen on the phone."
+  "version": 11,
+  "notes": "WingCalc, the first app: a calculator whose keys move between the two screens as you turn the phone. Cleaner layout in the two turned positions."
 }
