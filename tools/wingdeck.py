@@ -1096,8 +1096,8 @@ def cmd_mtg(_):
     head("WINGMTG · Magic card and deck companion")
     ensure_app(False, set_home=False)
     shell("am", "start", "-n", f"{PKG}/.mtg.MtgActivity", check=False)
-    print("  Big screen: the card (art, rules text, price, rulings). Small screen: Deck / Find / Life tabs.")
-    print("  To load a deck: on Moxfield open the deck → More → Export → copy the text, then tap Import deck.")
+    print("  Type a card name on the big screen, or search by tapping on the small one.")
+    print("  With a card up: swipe its picture on the small screen for alternate art; Rulings open there too.")
 
 REDDIT_PKG = "org.quantumbadger.redreader.wing"
 REDDIT_BASE = "https://raw.githubusercontent.com/KhanAppsDev/Wingdeck/reddit-apk/"

@@ -1,21 +1,19 @@
 package com.wingdeck.mtg
 
 import android.app.Activity
-import android.app.AlertDialog
-import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Display
+import android.view.GestureDetector
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
@@ -31,16 +29,18 @@ import com.wingdeck.PostureEngine
 import com.wingdeck.Ui
 import com.wingdeck.calc.SecondScreen
 import java.util.concurrent.Executors
+import kotlin.math.abs
 
 /**
- * WingMTG: a Magic: The Gathering table companion built for two screens.
+ * WingMTG: Magic card lookup (Scryfall) built for two screens.
  *
- * Big screen  = the card: full art, rules text, price, Commander legality, rulings.
- * Small screen = your hands-on panel, with three tabs:
- *   Deck  – your deck list (pasted from Moxfield's export). Tap a name, the card appears above.
- *   Find  – build a Scryfall search by tapping colours / type / mana value. No typing.
- *   Life  – life total, poison, commander damage and dice, always under your thumb.
- * Closed phone: the same panel sits under (or beside) the card on one screen.
+ * Big screen   = the card: full art and rules text. Search box on top.
+ * Small screen = the controller, in three modes:
+ *   search  – tap colours / type / mana value to search without typing; results list.
+ *   card    – Rulings, Random, back to Search, and an art strip: swipe left/right to flip
+ *             through every printing of the card (the big screen follows).
+ *   rulings – the card's rulings, scrollable, with a Close button.
+ * Closed phone: the controller sits under (or beside) the card on one screen.
  */
 class MtgActivity : Activity() {
 
@@ -49,28 +49,26 @@ class MtgActivity : Activity() {
     private lateinit var second: SecondScreen
     private val io = Executors.newSingleThreadExecutor()
     private val ui = Handler(Looper.getMainLooper())
-    private val prefs by lazy { getSharedPreferences("wingmtg", MODE_PRIVATE) }
     private var posture = Posture.CLOSED
     private var started = false
 
     // state
-    private var tab = "deck"
-    private var deck: List<Pair<Int, String>> = emptyList()
+    private var mode = "search"
     private var results: List<Card> = emptyList()
     private var current: Card? = null
+    private var prints: List<Card> = emptyList()
+    private var pi = 0
     private var showingBack = false
+    private var rulings: List<String>? = null
     private var query = ""
     private var busy = false
     private val colors = LinkedHashSet<String>()
     private var type = ""
     private var mv = -1
-    private var life = 40
-    private var poison = 0
-    private val cmd = IntArray(3)
-    private var dice = ""
 
     // views that get refreshed
     private var imageView: ImageView? = null
+    private var artView: ImageView? = null
     private var infoView: TextView? = null
     private var panelBox: LinearLayout? = null
 
@@ -78,22 +76,24 @@ class MtgActivity : Activity() {
         super.onCreate(savedInstanceState)
         cfg = Config(this)
         second = SecondScreen(this)
-        deck = parseDeck(prefs.getString("deck", "").orEmpty())
-        life = prefs.getInt("life", 40)
-        poison = prefs.getInt("poison", 0)
-        if (deck.isEmpty()) tab = "find"
         engine = PostureEngine(this, cfg) { p, _, _ -> posture = p; render() }
         engine.start()
         render()
     }
 
     override fun onStart() { super.onStart(); started = true; engine.setActive(true); render() }
-    override fun onStop() {
-        super.onStop(); started = false; engine.setActive(false); second.dismiss()
-        prefs.edit().putInt("life", life).putInt("poison", poison).apply()
-    }
+    override fun onStop() { super.onStop(); started = false; engine.setActive(false); second.dismiss() }
     override fun onDestroy() { engine.stop(); second.dismiss(); io.shutdown(); super.onDestroy() }
     override fun onConfigurationChanged(newConfig: Configuration) { super.onConfigurationChanged(newConfig); render() }
+
+    @Deprecated("Back steps out of rulings / card before leaving")
+    override fun onBackPressed() {
+        when (mode) {
+            "rulings" -> { mode = "card"; fillPanel() }
+            "card" -> { mode = "search"; fillPanel() }
+            else -> finish()
+        }
+    }
 
     // ------------------------------------------------------------------ layout
 
@@ -108,7 +108,7 @@ class MtgActivity : Activity() {
             setPadding(pad, pad, pad, pad)
             setBackgroundColor(Color.BLACK)
         }
-        main.addView(topBar(), LinearLayout.LayoutParams(MATCH, WRAP))
+        main.addView(searchBox(), LinearLayout.LayoutParams(MATCH, WRAP))
         if (two && sec != null) {
             main.addView(viewer(this, landscape), LinearLayout.LayoutParams(MATCH, 0, 1f))
             second.show(sec) { c -> panel(c) }
@@ -130,27 +130,21 @@ class MtgActivity : Activity() {
         showCard()
     }
 
-    private fun topBar(): View = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        val box = EditText(context).apply {
-            setText(query)
-            hint = "Card name or Scryfall search (e.g. t:dragon mv<=4)"
-            setHintTextColor(0x77FFFFFF)
-            setTextColor(Color.WHITE)
-            textSize = 15f
-            isSingleLine = true
-            imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_EXTRACT_UI
-            background = GradientDrawable().apply { cornerRadius = Ui.dp(context, 20).toFloat(); setColor(0xFF1A1D21.toInt()) }
-            val p = Ui.dp(context, 12); setPadding(p, p / 2 + 2, p, p / 2 + 2)
-            setOnEditorActionListener { v, _, _ ->
-                query = v.text.toString().trim()
-                getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(v.windowToken, 0)
-                typedSearch(); true
-            }
+    private fun searchBox(): View = EditText(this).apply {
+        setText(query)
+        hint = "Card name, or a Scryfall search like  t:dragon mv<=4"
+        setHintTextColor(0x77FFFFFF)
+        setTextColor(Color.WHITE)
+        textSize = 15f
+        isSingleLine = true
+        imeOptions = EditorInfo.IME_ACTION_SEARCH or EditorInfo.IME_FLAG_NO_EXTRACT_UI
+        background = GradientDrawable().apply { cornerRadius = Ui.dp(context, 20).toFloat(); setColor(0xFF1A1D21.toInt()) }
+        val p = Ui.dp(context, 12); setPadding(p, p / 2 + 2, p, p / 2 + 2)
+        setOnEditorActionListener { v, _, _ ->
+            query = v.text.toString().trim()
+            getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(v.windowToken, 0)
+            typedSearch(); true
         }
-        addView(box, LinearLayout.LayoutParams(0, WRAP, 1f))
-        addView(chip(context, "Import deck", false) { importDialog() }, margin(WRAP))
     }
 
     private fun viewer(c: Context, sideBySide: Boolean): View = LinearLayout(c).apply {
@@ -158,35 +152,25 @@ class MtgActivity : Activity() {
         setPadding(0, Ui.dp(c, 8), 0, 0)
         val img = ImageView(c).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
-            adjustViewBounds = true
             isClickable = true
-            setOnClickListener { if (current?.backImage != null) { showingBack = !showingBack; loadImage() } }
+            setOnClickListener { flip() }
         }
         val info = TextView(c).apply {
-            setTextColor(0xFFE6E6E6.toInt()); textSize = 15f
-            setTextIsSelectable(false)
+            setTextColor(0xFFE6E6E6.toInt()); textSize = 16f
             val p = Ui.dp(c, 10); setPadding(p, 0, p, p)
         }
-        val right = LinearLayout(c).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(ScrollView(c).apply { addView(info) }, LinearLayout.LayoutParams(MATCH, 0, 1f))
-            addView(LinearLayout(c).apply {
-                orientation = LinearLayout.HORIZONTAL
-                addView(chip(c, "Rulings", false) { loadRulings() }, margin(0, 1f))
-                addView(chip(c, "Random card", false) { load { Scryfall.random(buildQuery()) } }, margin(0, 1f))
-            }, LinearLayout.LayoutParams(MATCH, WRAP))
-        }
+        val text = ScrollView(c).apply { addView(info) }
         if (sideBySide) {
             addView(img, LinearLayout.LayoutParams(0, MATCH, 1f))
-            addView(right, LinearLayout.LayoutParams(0, MATCH, 1.3f))
+            addView(text, LinearLayout.LayoutParams(0, MATCH, 1.3f))
         } else {
             addView(img, LinearLayout.LayoutParams(MATCH, 0, 1.4f))
-            addView(right, LinearLayout.LayoutParams(MATCH, 0, 1f))
+            addView(text, LinearLayout.LayoutParams(MATCH, 0, 1f))
         }
         imageView = img; infoView = info
     }
 
-    // ------------------------------------------------------------------ the hands-on panel
+    // ------------------------------------------------------------------ the controller (small screen)
 
     private fun panel(c: Context): View {
         val box = LinearLayout(c).apply {
@@ -203,32 +187,16 @@ class MtgActivity : Activity() {
         val box = panelBox ?: return
         val c = box.context
         box.removeAllViews()
-        box.addView(LinearLayout(c).apply {
-            orientation = LinearLayout.HORIZONTAL
-            for ((id, label) in listOf("deck" to "Deck", "find" to "Find", "life" to "Life  $life")) {
-                addView(chip(c, label, tab == id) { tab = id; fillPanel() }, margin(0, 1f))
-            }
-        }, LinearLayout.LayoutParams(MATCH, WRAP))
-        when (tab) {
-            "deck" -> deckTab(c, box)
-            "find" -> findTab(c, box)
-            else -> lifeTab(c, box)
+        artView = null
+        when (mode) {
+            "card" -> cardMode(c, box)
+            "rulings" -> rulingsMode(c, box)
+            else -> searchMode(c, box)
         }
     }
 
-    private fun deckTab(c: Context, box: LinearLayout) {
-        if (deck.isEmpty()) {
-            box.addView(note(c, "No deck yet.\n\nOn Moxfield, open your deck → More → Export → Copy for MTGO (plain text). " +
-                "Then tap Import deck on the big screen."))
-            return
-        }
-        box.addView(note(c, "${deck.sumOf { it.first }} cards · tap a name to see it on the big screen"))
-        box.addView(cardList(c, deck.map { (n, name) -> "$n  $name" to { load { Scryfall.named(name) } } }),
-            LinearLayout.LayoutParams(MATCH, 0, 1f))
-    }
-
-    private fun findTab(c: Context, box: LinearLayout) {
-        box.addView(note(c, "Fits a deck with these colours:"))
+    private fun searchMode(c: Context, box: LinearLayout) {
+        box.addView(note(c, "Search without typing · cards that fit a deck with these colours:"))
         box.addView(LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
             for ((code, label, tint) in COLORS) {
@@ -250,69 +218,81 @@ class MtgActivity : Activity() {
                 mv = -1; fillPanel()
             }, margin(0, 2.4f))
             addView(chip(c, "+", false) { mv = (mv + 1).coerceAtMost(7); fillPanel() }, margin(0, 1f))
-            addView(chip(c, if (busy) "…" else "Search", true) { tapSearch() }, margin(0, 1.6f))
+        }, LinearLayout.LayoutParams(MATCH, WRAP))
+        box.addView(LinearLayout(c).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(chip(c, if (busy) "Searching…" else "Search", true) { tapSearch() }, margin(0, 2f))
+            addView(chip(c, "Random", false) { random() }, margin(0, 1f))
+            if (current != null) addView(chip(c, "Card ▶", false) { mode = "card"; fillPanel() }, margin(0, 1f))
         }, LinearLayout.LayoutParams(MATCH, WRAP))
         if (results.isNotEmpty()) {
-            box.addView(cardList(c, results.map { card -> card.name to { current = card; showingBack = false; showCard() } }),
-                LinearLayout.LayoutParams(MATCH, 0, 1f))
-        }
-    }
-
-    private fun lifeTab(c: Context, box: LinearLayout) {
-        box.addView(TextView(c).apply {
-            text = life.toString()
-            setTextColor(if (life <= 10) 0xFFFF6B6B.toInt() else Color.WHITE)
-            textSize = 84f; gravity = Gravity.CENTER
-        }, LinearLayout.LayoutParams(MATCH, 0, 1.6f))
-        box.addView(LinearLayout(c).apply {
-            orientation = LinearLayout.HORIZONTAL
-            for (d in listOf(-5, -1, 1, 5)) {
-                addView(chip(c, if (d > 0) "+$d" else "$d", false, if (d > 0) 0xFF1F3A2A.toInt() else 0xFF3A1F22.toInt()) {
-                    life += d; fillPanel()
-                }, LinearLayout.LayoutParams(0, MATCH, 1f).apply { val g = Ui.dp(c, 3); setMargins(g, g, g, g) })
+            val col = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL }
+            for (card in results) {
+                col.addView(TextView(c).apply {
+                    text = card.name
+                    setTextColor(Color.WHITE); textSize = 17f
+                    val p = Ui.dp(c, 11); setPadding(p, p, p, p)
+                    isClickable = true
+                    setOnClickListener { v -> v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); setCard(card) }
+                })
             }
-        }, LinearLayout.LayoutParams(MATCH, 0, 1f))
-        box.addView(counterRow(c, "Poison", poison) { poison = (poison + it).coerceAtLeast(0) }, LinearLayout.LayoutParams(MATCH, WRAP))
-        for (i in cmd.indices) {
-            box.addView(counterRow(c, "Commander damage from opponent ${i + 1}", cmd[i]) { d ->
-                val before = cmd[i]
-                cmd[i] = (cmd[i] + d).coerceAtLeast(0)
-                life -= cmd[i] - before // commander damage is also life loss
-            }, LinearLayout.LayoutParams(MATCH, WRAP))
+            box.addView(ScrollView(c).apply { addView(col) }, LinearLayout.LayoutParams(MATCH, 0, 1f))
         }
+    }
+
+    private fun cardMode(c: Context, box: LinearLayout) {
         box.addView(LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
-            addView(chip(c, "d6", false) { dice = "d6: ${(1..6).random()}"; fillPanel() }, margin(0, 1f))
-            addView(chip(c, "d20", false) { dice = "d20: ${(1..20).random()}"; fillPanel() }, margin(0, 1f))
-            addView(chip(c, "Coin", false) { dice = if ((0..1).random() == 0) "Heads" else "Tails"; fillPanel() }, margin(0, 1f))
-            addView(Ui.text(c, dice, 18f, Ui.accent(cfg), bold = true).apply { gravity = Gravity.CENTER }, margin(0, 1.4f))
-            addView(chip(c, "New game", false) {
-                life = 40; poison = 0; cmd.fill(0); dice = ""; fillPanel()
-            }, margin(0, 1.4f))
+            addView(chip(c, "◀ Search", false) { mode = "search"; fillPanel() }, margin(0, 1f))
+            addView(chip(c, "Rulings", false) { openRulings() }, margin(0, 1f))
+            addView(chip(c, "Random", false) { random() }, margin(0, 1f))
         }, LinearLayout.LayoutParams(MATCH, WRAP))
+
+        // Art strip: swipe left / right to change printing. The big screen follows.
+        val art = ImageView(c).apply { scaleType = ImageView.ScaleType.FIT_CENTER }
+        val detector = GestureDetector(c, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent): Boolean = true
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                if (abs(vx) > abs(vy) && abs(vx) > 300) { step(if (vx < 0) 1 else -1); return true }
+                return false
+            }
+            override fun onSingleTapUp(e: MotionEvent): Boolean { flip(); return true }
+        })
+        art.setOnTouchListener { _, ev -> detector.onTouchEvent(ev); true }
+        artView = art
+        box.addView(art, LinearLayout.LayoutParams(MATCH, 0, 1f))
+
+        val shown = prints.getOrNull(pi)
+        box.addView(Ui.text(c, if (shown != null) Scryfall.printLabel(shown) else "", 15f, Color.WHITE).apply {
+            gravity = Gravity.CENTER
+        }, LinearLayout.LayoutParams(MATCH, WRAP))
+        box.addView(LinearLayout(c).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(chip(c, "◀", false) { step(-1) }, margin(0, 1f))
+            addView(Ui.text(c, if (prints.size > 1) "Art ${pi + 1} of ${prints.size} · swipe" else "Loading other arts…",
+                15f, Ui.accent(cfg), bold = true).apply { gravity = Gravity.CENTER }, margin(0, 2.4f))
+            addView(chip(c, "▶", false) { step(1) }, margin(0, 1f))
+        }, LinearLayout.LayoutParams(MATCH, WRAP))
+        loadImage()
     }
 
-    private fun counterRow(c: Context, label: String, value: Int, change: (Int) -> Unit): View = LinearLayout(c).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        addView(Ui.text(c, "$label:  $value", 15f, if (value >= 10 && label == "Poison" || value >= 21) 0xFFFF6B6B.toInt() else 0xFFB8C4D0.toInt()),
-            LinearLayout.LayoutParams(0, WRAP, 1f))
-        addView(chip(c, "−", false) { change(-1); fillPanel() }, margin(Ui.dp(c, 64)))
-        addView(chip(c, "+", false) { change(1); fillPanel() }, margin(Ui.dp(c, 64)))
-    }
-
-    private fun cardList(c: Context, rows: List<Pair<String, () -> Unit>>): View {
-        val col = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL }
-        for ((label, action) in rows) {
-            col.addView(TextView(c).apply {
-                text = label
-                setTextColor(Color.WHITE); textSize = 17f
-                val p = Ui.dp(c, 11); setPadding(p, p, p, p)
-                isClickable = true
-                setOnClickListener { v -> v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY); action() }
-            })
+    private fun rulingsMode(c: Context, box: LinearLayout) {
+        box.addView(LinearLayout(c).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(chip(c, "✕ Close rulings", true) { mode = "card"; fillPanel() }, margin(0, 1.4f))
+            addView(chip(c, "◀ Search", false) { mode = "search"; fillPanel() }, margin(0, 1f))
+        }, LinearLayout.LayoutParams(MATCH, WRAP))
+        val list = rulings
+        val body = TextView(c).apply {
+            text = (current?.name ?: "") + "\n\n" + when {
+                list == null -> "Loading rulings…"
+                list.isEmpty() -> "There are no rulings for this card."
+                else -> list.joinToString("\n\n") { "• $it" }
+            }
+            setTextColor(0xFFE6E6E6.toInt()); textSize = 17f
+            val p = Ui.dp(c, 10); setPadding(p, p, p, p)
         }
-        return ScrollView(c).apply { addView(col) }
+        box.addView(ScrollView(c).apply { addView(body) }, LinearLayout.LayoutParams(MATCH, 0, 1f))
     }
 
     // ------------------------------------------------------------------ actions
@@ -333,39 +313,68 @@ class MtgActivity : Activity() {
 
     private fun typedSearch() {
         if (query.isEmpty()) return
-        // Plain words are treated as a card name first; anything with ":" "=" "<" ">" is a full search.
+        // Plain words are tried as a card name first; anything with : = < > is a full search.
         if (query.none { it in ":=<>" }) {
-            work({ Scryfall.named(query) }, { current = it; showingBack = false; showCard() }) { runSearch(query) }
+            work({ Scryfall.named(query) }, { setCard(it) }) { runSearch(query) }
         } else runSearch(query)
     }
 
     private fun runSearch(q: String) {
-        busy = true; fillPanel()
+        busy = true; mode = "search"; fillPanel()
         work({ Scryfall.search(q) }, { found ->
             busy = false
             results = found
-            tab = "find"
-            current = found.firstOrNull(); showingBack = false
-            fillPanel(); showCard()
+            if (found.size == 1) setCard(found[0]) else { fillPanel(); toast("${found.size} cards · tap one") }
         }) { busy = false; fillPanel(); toast(it) }
     }
 
-    private fun load(fetch: () -> Card) = work(fetch, { current = it; showingBack = false; showCard() }) { toast(it) }
+    private fun random() = work({ Scryfall.random(buildQuery()) }, { setCard(it) }) { toast(it) }
 
-    private fun loadRulings() {
+    /** Show a card: big screen gets the card, small screen switches to its controls, arts load behind. */
+    private fun setCard(card: Card) {
+        current = card
+        prints = listOf(card)
+        pi = 0
+        showingBack = false
+        rulings = null
+        mode = "card"
+        fillPanel()
+        showCard()
+        work({ Scryfall.prints(card) }, { all ->
+            if (current?.id == card.id && all.isNotEmpty()) {
+                prints = all
+                pi = all.indexOfFirst { it.id == card.id }.coerceAtLeast(0)
+                if (mode == "card") fillPanel()
+            }
+        }) { }
+    }
+
+    private fun step(d: Int) {
+        if (prints.size < 2) return
+        pi = (pi + d).mod(prints.size)
+        showingBack = false
+        fillPanel() // also reloads both pictures
+    }
+
+    private fun flip() {
+        if (prints.getOrNull(pi)?.backImage != null) { showingBack = !showingBack; loadImage() }
+    }
+
+    private fun openRulings() {
         val card = current ?: return
+        mode = "rulings"; fillPanel()
+        if (rulings != null) return
         work({ Scryfall.rulings(card) }, { list ->
-            if (current?.id == card.id) infoView?.text = card.summary() + "\n\nRULINGS\n" +
-                (if (list.isEmpty()) "None for this card." else list.joinToString("\n\n") { "• $it" })
-        }) { toast(it) }
+            if (current?.id == card.id) { rulings = list; if (mode == "rulings") fillPanel() }
+        }) { toast(it); if (mode == "rulings") { mode = "card"; fillPanel() } }
     }
 
     private fun showCard() {
         val card = current
         if (card == null) {
-            infoView?.text = "Type a card name above, or use the panel:\n\n• Deck: your Moxfield list, one tap per card\n" +
-                "• Find: search by tapping colours and types\n• Life: life, poison, commander damage, dice\n\n" +
-                "Card data and images are provided by Scryfall."
+            infoView?.text = "Type a card name above, or search by tapping on the other screen.\n\n" +
+                "Once a card is up: swipe its picture on the small screen to flip through alternate art, " +
+                "and tap Rulings to read them there.\n\nCard data and images are provided by Scryfall."
             imageView?.setImageDrawable(null)
             return
         }
@@ -375,10 +384,16 @@ class MtgActivity : Activity() {
 
     private fun loadImage() {
         val card = current ?: return
-        val url = (if (showingBack) card.backImage else card.image) ?: return
+        val shown = prints.getOrNull(pi) ?: card
+        val url = (if (showingBack) shown.backImage else shown.image) ?: return
         io.execute {
             val bmp = Scryfall.image(url)
-            ui.post { if (current?.id == card.id && bmp != null) imageView?.setImageBitmap(bmp) }
+            ui.post {
+                if (current?.id == card.id && (prints.getOrNull(pi) ?: card).id == shown.id && bmp != null) {
+                    imageView?.setImageBitmap(bmp)
+                    artView?.setImageBitmap(bmp)
+                }
+            }
         }
     }
 
@@ -392,42 +407,6 @@ class MtgActivity : Activity() {
                 ui.post { failed(msg) }
             }
         }
-    }
-
-    // ------------------------------------------------------------------ deck import
-
-    private fun importDialog() {
-        val clip = getSystemService(ClipboardManager::class.java)?.primaryClip
-            ?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString().orEmpty()
-        val box = EditText(this).apply {
-            setText(if (parseDeck(clip).size >= 5) clip else prefs.getString("deck", ""))
-            hint = "1 Sol Ring\n1 Arcane Signet\n…"
-            minLines = 6; maxLines = 10
-            textSize = 14f
-        }
-        AlertDialog.Builder(this)
-            .setTitle("Paste your deck list")
-            .setMessage("On Moxfield: open the deck → More → Export → copy the plain text list. If it's on your clipboard, it's already filled in below.")
-            .setView(box)
-            .setPositiveButton("Import") { _, _ ->
-                val text = box.text.toString()
-                deck = parseDeck(text)
-                prefs.edit().putString("deck", text).apply()
-                tab = "deck"; fillPanel()
-                toast(if (deck.isEmpty()) "Couldn't find any cards in that text" else "Imported ${deck.sumOf { it.first }} cards")
-            }
-            .setNeutralButton("Open Moxfield") { _, _ ->
-                runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.moxfield.com/"))) }
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
-    }
-
-    /** Accepts "1 Sol Ring", "1x Sol Ring", "1 Sol Ring (C21) 263 *F*"; skips headings and blanks. */
-    private fun parseDeck(text: String): List<Pair<Int, String>> = text.lines().mapNotNull { raw ->
-        val m = DECK_LINE.find(raw.trim()) ?: return@mapNotNull null
-        val name = m.groupValues[2].substringBefore(" (").substringBefore(" *").trim()
-        if (name.isEmpty()) null else (m.groupValues[1].toIntOrNull() ?: 1) to name
     }
 
     // ------------------------------------------------------------------ small widgets
@@ -448,7 +427,7 @@ class MtgActivity : Activity() {
             textSize = 16f
             gravity = Gravity.CENTER
             isSingleLine = true
-            val ph = Ui.dp(c, 10); val pv = Ui.dp(c, 11)
+            val ph = Ui.dp(c, 10); val pv = Ui.dp(c, 12)
             setPadding(ph, pv, ph, pv)
             background = GradientDrawable().apply {
                 cornerRadius = Ui.dp(c, 12).toFloat()
@@ -463,7 +442,6 @@ class MtgActivity : Activity() {
     companion object {
         private const val MATCH = LinearLayout.LayoutParams.MATCH_PARENT
         private const val WRAP = LinearLayout.LayoutParams.WRAP_CONTENT
-        private val DECK_LINE = Regex("^(\\d+)x?\\s+(.+)$")
         private val COLORS = listOf(
             Triple("w", "W", 0xFF6B6650.toInt()), Triple("u", "U", 0xFF1F4E79.toInt()),
             Triple("b", "B", 0xFF3A3340.toInt()), Triple("r", "R", 0xFF7A2A22.toInt()),

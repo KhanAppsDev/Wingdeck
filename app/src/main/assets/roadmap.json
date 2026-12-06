@@ -39,8 +39,8 @@
     {
       "name": "WingMTG",
       "items": [
-        {"title": "Card viewer + Deck / Find / Life panel (try it and send notes)", "status": "active"},
-        {"title": "Opening-hand and draw simulator, card scanning, saved decks", "status": "later"}
+        {"title": "Card lookup: tap-search, rulings and swipeable alternate art on the small screen (try it)", "status": "active"},
+        {"title": "Ideas: favourites list, price history, card scanning by camera", "status": "later"}
       ]
     },
     {

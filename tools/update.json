@@ -1,4 +1,4 @@
 {
-  "version": 13,
-  "notes": "WingMTG (Scryfall cards + your Moxfield deck, with Deck / Find / Life on the small screen), WingReddit, and proper icons for each app."
+  "version": 14,
+  "notes": "WingMTG is now pure card lookup: the small screen has Rulings (scrollable, closable), Random, and an art strip you swipe to flip through every printing."
 }

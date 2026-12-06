@@ -90,6 +90,22 @@ object Scryfall {
     fun random(query: String): Card =
         Card(get("$API/cards/random" + if (query.isBlank()) "" else "?q=${enc(query)}"))
 
+    /** Every printing of this card (newest first), for flipping through alternate art. */
+    fun prints(card: Card): List<Card> {
+        val uri = card.json.optString("prints_search_uri")
+        if (uri.isEmpty()) return listOf(card)
+        val data = get(uri).getJSONArray("data")
+        return (0 until data.length()).map { Card(data.getJSONObject(it)) }.filter { it.image != null }
+    }
+
+    /** "Commander Masters · 2023 · #42 · $1.20" */
+    fun printLabel(card: Card): String {
+        val j = card.json
+        val usd = j.optJSONObject("prices")?.optString("usd").orEmpty()
+        return listOf(j.optString("set_name"), j.optString("released_at").take(4), "#" + j.optString("collector_number"),
+            if (usd.isNotEmpty() && usd != "null") "$$usd" else "").filter { it.isNotEmpty() && it != "#" }.joinToString(" · ")
+    }
+
     fun rulings(card: Card): List<String> {
         if (card.rulingsUri.isEmpty()) return emptyList()
         val data = get(card.rulingsUri).getJSONArray("data")

@@ -38,7 +38,7 @@ ACTIONS = [
     ]),
     ("APPS", [
         ("Open WingCalc on phone", "calc", "The calculator: keys move between screens as you turn the phone"),
-        ("Open WingMTG on phone", "mtg", "Magic: card on the big screen, deck / search / life on the small one"),
+        ("Open WingMTG on phone", "mtg", "Magic card lookup: card on the big screen, search / art / rulings on the small one"),
         ("Install / open WingBrowser", "browser", "Open-source browser with a control deck on the small screen"),
         ("Install / open WingReddit", "reddit", "Open-source Reddit app (RedReader)"),
     ]),
