@@ -23,8 +23,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import android.widget.BaseAdapter
-import android.widget.GridView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -44,6 +42,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
     private var presentation: SecondaryPresentation? = null
     private lateinit var drawer: AppDrawer
     private var started = false
+    private var deckHidden = false
 
     private val audio by lazy { getSystemService(AudioManager::class.java) }
     private val camera by lazy { getSystemService(CameraManager::class.java) }
@@ -82,6 +81,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
         super.onStart()
         started = true
         engine.setActive(true)
+        renderMain()            // pick up anything changed in Settings
         renderSecondary()
     }
 
@@ -89,7 +89,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
         super.onStop()
         started = false
         engine.setActive(false)
-        dismissSecondary()
+        renderSecondary()       // keeps the deck over other apps if that's switched on
     }
 
     override fun onDestroy() {
@@ -120,6 +120,7 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
     // --- Posture handling ----------------------------------------------------------------
 
     private fun onPosture(p: Posture, source: String, detectMs: Long) {
+        if (p != posture) deckHidden = false
         posture = p
         val t0 = SystemClock.elapsedRealtime()
         renderMain()
@@ -175,13 +176,13 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
                     addView(LinearLayout(context).apply {
                         orientation = LinearLayout.HORIZONTAL
                         gravity = Gravity.CENTER_VERTICAL
-                        addView(searchPill(), Ui.lp(0, Ui.WRAP, 1f))
+                        addView(searchRow(accent), Ui.lp(0, Ui.WRAP, 1f))
                         addView(Icons.dock(context, cfg, this@HomeActivity, dockApps), Ui.lp(0, Ui.WRAP, 1.6f).apply {
                             leftMargin = Ui.dp(context, 12)
                         })
                     }, Ui.lp())
                 } else {
-                    addView(searchPill(), Ui.lp().apply { bottomMargin = Ui.dp(context, 10) })
+                    addView(searchRow(accent), Ui.lp().apply { bottomMargin = Ui.dp(context, 10) })
                     addView(Icons.dock(context, cfg, this@HomeActivity, dockApps), Ui.lp())
                 }
             }
@@ -193,6 +194,16 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
             android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
             intArrayOf(0x66000000, 0x00000000, 0x00000000, 0x88000000.toInt()))
         frame.addView(content)
+        if (posture.swivelled && !Settings.canDrawOverlays(this)) {
+            frame.addView(Ui.text(this, "Tap here to let WingDeck use the small screen", 15f, 0xFFF2C94C.toInt(), bold = true).apply {
+                val p = Ui.dp(context, 12); setPadding(p, p, p, p)
+                setBackgroundColor(0xCC000000.toInt())
+                isClickable = true
+                setOnClickListener {
+                    startOnMain(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+                }
+            }, android.widget.FrameLayout.LayoutParams(Ui.WRAP, Ui.WRAP, Gravity.TOP or Gravity.CENTER_HORIZONTAL))
+        }
         drawer.build(apps, if (landscape) (cols + 1).coerceAtMost(9) else cols)
         (drawer.view.parent as? ViewGroup)?.removeView(drawer.view)
         frame.addView(drawer.view)
@@ -211,8 +222,14 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
             setShadowLayer(6f, 0f, 1f, 0x99000000.toInt())
             setPadding(Ui.dp(context, 12), 0, 0, Ui.dp(context, 10))
         }, Ui.lp(0, Ui.WRAP, 1f))
-        addView(actions(accent), Ui.lp(Ui.WRAP))
         addView(badge(accent), Ui.lp(Ui.WRAP))
+    }
+
+    private fun searchRow(accent: Int): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        addView(searchPill(), Ui.lp(0, Ui.WRAP, 1f))
+        addView(actions(accent), Ui.lp(Ui.WRAP).apply { leftMargin = Ui.dp(context, 6) })
     }
 
     /** "Search apps" pill: opens the drawer with the keyboard ready. */
@@ -230,19 +247,19 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
     private fun actions(accent: Int): View = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         fun pill(label: String, onClick: () -> Unit) = Ui.text(context, label, 13f, accent, bold = true).apply {
-            val ph = Ui.dp(context, 10); val pv = Ui.dp(context, 6)
+            val ph = Ui.dp(context, 12); val pv = Ui.dp(context, 11)
             setPadding(ph, pv, ph, pv)
             background = android.graphics.drawable.GradientDrawable().apply {
-                cornerRadius = Ui.dp(context, 14).toFloat(); setColor(0x661D2B38)
+                cornerRadius = Ui.dp(context, 20).toFloat(); setColor(0x99101820.toInt())
             }
             isClickable = true
             setOnClickListener { onClick() }
         }
-        val lp = { LinearLayout.LayoutParams(Ui.WRAP, Ui.WRAP).apply { setMargins(Ui.dp(context, 4), 0, Ui.dp(context, 4), Ui.dp(context, 8)) } }
-        addView(pill(if (coach.visible) "Coach ✓" else "Coach") {
+        val lp = { LinearLayout.LayoutParams(Ui.WRAP, Ui.WRAP).apply { setMargins(Ui.dp(context, 4), 0, Ui.dp(context, 4), 0) } }
+        addView(pill(if (coach.visible) "✕ Stop coach" else "Coach") {
             if (coach.visible) coach.close() else { coach.start(); rerender() }
         }, lp())
-        addView(pill("Progress") { openProgress() }, lp())
+        addView(pill("⚙ Settings") { startActivity(Intent(this@HomeActivity, SettingsActivity::class.java)) }, lp())
     }
 
     /** Small state marker (e.g. "T") so you can see at a glance what the engine thinks. */
@@ -283,13 +300,14 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
 
     /** Returns a short status string for the log: panel name, "none", or "blocked:<reason>". */
     private fun renderSecondary(): String {
-        val display = if (started) engine.secondaryDisplay() else null
-        val panel = when {
-            !started -> null
-            display == null -> null
-            coach.wantsSecondary() -> "coach"
+        val display = engine.secondaryDisplay()
+        val keep = cfg.str("deckOverApps") != "off"
+        val panel: String? = when {
+            display == null || deckHidden -> null
+            !started && !keep -> null
+            coach.wantsSecondary() -> if (started) "coach" else null
             !posture.swivelled ->
-                if (cfg.str("secondaryWhenClosed") == "clock" && display?.state == Display.STATE_ON) "clockOnly" else null
+                if (cfg.str("secondaryWhenClosed") == "clock" && display.state == Display.STATE_ON) "clockOnly" else null
             else -> cfg.str("panel_${posture.name}")
         }
         // The coach panel stays up between taps (the coach redraws its own contents).
@@ -297,19 +315,18 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
         if (panel == "coach" && current != null && current.panelName == "coach" && current.isShowing &&
             current.display.displayId == display?.displayId) return "coach"
         dismissSecondary()
-        if (!started) return "paused"
         if (display == null) return "none"
-        if (panel == null) return "off"
-
+        if (panel == null) return if (deckHidden) "hidden" else if (!started) "paused" else "off"
+        if (!Settings.canDrawOverlays(this)) {
+            Log.w(TAG, "WDSECONDARY blocked: no overlay permission")
+            return "blocked:no_overlay_permission"
+        }
         return try {
             SecondaryPresentation(this, display, panel, cfg, apps, this) { root -> coach.bindSecondary(root) }
                 .also { it.show(); presentation = it }
             panel
-        } catch (e: WindowManager.InvalidDisplayException) {
-            Log.w(TAG, "WDSECONDARY blocked display=${display.displayId}: ${e.message}")
-            "blocked:invalid_display"
         } catch (e: Exception) {
-            Log.w(TAG, "WDSECONDARY failed display=${display.displayId}", e)
+            Log.w(TAG, "WDSECONDARY failed display=${display.displayId} ${e.javaClass.simpleName}: ${e.message}")
             "blocked:${e.javaClass.simpleName}"
         }
     }
@@ -359,6 +376,8 @@ class HomeActivity : Activity(), DeckActions, CoachHost, IconHost {
     override fun openPanel(action: String) = startOnMain(Intent(action))
 
     override fun goHome() = startOnMain(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME))
+
+    override fun hideDeck() { deckHidden = true; renderSecondary() }
 
     override fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
 

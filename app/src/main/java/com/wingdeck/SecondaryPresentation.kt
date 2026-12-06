@@ -1,13 +1,15 @@
 package com.wingdeck
 
 import android.accessibilityservice.AccessibilityService
-import android.app.Presentation
 import android.content.Context
 import android.graphics.Color
-import android.os.Bundle
+import android.graphics.PixelFormat
+import android.os.Build
 import android.view.Display
 import android.view.Gravity
 import android.view.KeyEvent
+import android.view.View
+import android.view.WindowManager
 import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -22,27 +24,36 @@ interface DeckActions {
     fun openPanel(action: String)
     fun goHome()
     fun toast(msg: String)
+    fun hideDeck()
 }
 
 /**
- * Content for the 3.9" secondary panel. Which panel is shown per posture comes from
- * config keys panel_T, panel_INVERTED, ... so the PC runner can swap them live.
+ * Content for the 3.9" screen, drawn as a "display over other apps" window. (The Wing's second
+ * display rejects Android's Presentation windows, but the second-screen test showed overlays work,
+ * and they stay visible while another app runs on the big screen.)
  */
 class SecondaryPresentation(
-    private val owner: Context,
-    display: Display,
+    owner: Context,
+    private val targetDisplay: Display,
     private val panel: String,
     private val cfg: Config,
     private val apps: List<AppEntry>,
     private val actions: DeckActions,
     /** For panel "coach": the coach builds its controls into this screen. */
     private val coachBinder: ((LinearLayout) -> Unit)? = null,
-) : Presentation(owner, display) {
+) {
+    private val type = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+    val context: Context = owner.createDisplayContext(targetDisplay).let {
+        if (Build.VERSION.SDK_INT >= 30) it.createWindowContext(type, null) else it
+    }
+    private val wm: WindowManager = context.getSystemService(WindowManager::class.java)
+    private var view: View? = null
 
     val panelName get() = panel
+    val display get() = targetDisplay
+    val isShowing get() = view != null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    fun show() {
         val pad = Ui.dp(context, cfg.int("padding"))
         val root = Ui.vertical(context, pad).apply { setBackgroundColor(Color.BLACK) }
         when (panel) {
@@ -55,7 +66,24 @@ class SecondaryPresentation(
             "apps" -> appsGrid(root, rows = 4)
             else -> { media(root); appsGrid(root, rows = 2) } // "deck"
         }
-        setContentView(ScrollView(context).apply { isFillViewport = true; addView(root) })
+        if (panel != "coach" && panel != "clockOnly") {
+            root.addView(Ui.text(context, "Hide deck", 13f, 0xFF8B98A5.toInt()).apply {
+                gravity = Gravity.CENTER
+                val p = Ui.dp(context, 10); setPadding(p, p, p, p)
+                isClickable = true
+                setOnClickListener { actions.hideDeck() }
+            }, Ui.lp())
+        }
+        val v = ScrollView(context).apply { isFillViewport = true; setBackgroundColor(Color.BLACK); addView(root) }
+        wm.addView(v, WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+            type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.OPAQUE))
+        view = v
+    }
+
+    fun dismiss() {
+        view?.let { runCatching { wm.removeView(it) } }
+        view = null
     }
 
     private fun media(root: LinearLayout) {

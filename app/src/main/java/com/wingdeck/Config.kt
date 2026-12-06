@@ -46,6 +46,7 @@ class Config(ctx: Context) {
             "strip_LEFT" to "start",       // which side the utility strip sits on (start | end | none)
             "strip_RIGHT" to "end",
             "accent" to "#7FD1FF",
+            "deckOverApps" to "on",        // on | off — keep the small-screen deck while other apps are open
             "probeVerdict" to "",          // set by the PC after the second-screen test (A/B/C/D)
         )
 

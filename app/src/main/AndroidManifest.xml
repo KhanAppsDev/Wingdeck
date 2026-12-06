@@ -32,6 +32,15 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="WingDeck settings"
+            android:theme="@style/WingDeckSolid"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density"
+            android:excludeFromRecents="true" />
+
         <!-- Project progress. Opened from the home screen; adb can open it too. -->
         <activity
             android:name=".ProgressActivity"

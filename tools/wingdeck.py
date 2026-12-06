@@ -152,6 +152,9 @@ def ask(prompt, choices=None, default=None, labels=None):
 def installed():
     return f"package:{PKG}" in shell("pm", "list", "packages", PKG, check=False)
 
+def grant_overlay():
+    shell("appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow", check=False)
+
 def ensure_running():
     if not installed():
         fail("WingDeck isn't installed yet. Run:  python tools/wingdeck.py deploy")
@@ -266,6 +269,8 @@ def install(release, set_home=True):
             print("A build signed with a different key is installed. Run:  adb uninstall com.wingdeck")
         sys.exit(1)
     ok("Installed")
+    # The small screen is drawn as an overlay; grant that permission so you never see a prompt.
+    shell("appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow", check=False)
     if not set_home:
         return
     res = shell("cmd", "package", "set-home-activity", HOME, check=False)
@@ -320,6 +325,7 @@ def ensure_app(release=False, set_home=True, force=False):
     have = None if force else phone_version()
     if have == want:
         ok(f"Phone already has this exact build ({want}) — skipping build and install.")
+        grant_overlay()
         if set_home:
             shell("cmd", "package", "set-home-activity", HOME, check=False)
         return True
@@ -992,6 +998,8 @@ def coach_line(o):
     p = o.get("posture", "")
     sym = SYMBOL.get(p, "")
     t = o.get("type")
+    if t == "note":
+        return f"📝 NOTE FOR CLAUDE: {o.get('text')}"
     if t == "reached":
         return f"📱 {sym} {p}: you're holding it right"
     if t == "rating":

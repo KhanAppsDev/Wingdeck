@@ -54,13 +54,13 @@ class Coach(private val ctx: Context, private val cfg: Config, private val host:
 
     // ------------------------------------------------------------------ lifecycle
 
+    /** Always begins at step 1 and walks all 7 states in order. */
     fun start(fromStart: Boolean = false) {
         if (fromStart) cfg.resetCoach()
         visible = true
-        step = Posture.entries.firstOrNull { !cfg.coachOk(it) } ?: Posture.CLOSED
-        phase = if (cfg.coachDoneCount() >= Posture.entries.size && !fromStart) Phase.DONE else Phase.WAITING
+        step = Posture.entries.first()
+        phase = if (host.currentPosture() == step) Phase.RATING else Phase.WAITING
         Feedback.log(ctx, "coach_start", null, "fromStart" to fromStart)
-        if (phase == Phase.WAITING && host.currentPosture() == step) phase = Phase.RATING
         build()
     }
 
@@ -140,7 +140,7 @@ class Coach(private val ctx: Context, private val cfg: Config, private val host:
                 val now = host.currentPosture()
                 t.addView(text(c, "Right now: ${now.symbol}  ${now.label}", 13f, 0xFF8B98A5.toInt()))
                 t.addView(row(c, chip(c, "Skip this one") { Feedback.log(ctx, "skip", step); next() },
-                    chip(c, "Close coach") { close() }))
+                    chip(c, "✕  Stop coach", 0xFF2A2A2A.toInt(), 0xFFFFB4B4.toInt()) { close() }))
             }
             Phase.RATING -> {
                 t.addView(body(c, "This is the ${step.symbol} layout. How does it feel?", compact))
@@ -153,6 +153,7 @@ class Coach(private val ctx: Context, private val cfg: Config, private val host:
                         Feedback.log(ctx, "rating", step, "value" to "bad")
                         phase = Phase.TWEAKING; build()
                     }))
+                t.addView(row(c, chip(c, "Skip") { Feedback.log(ctx, "skip", step); next() }, chip(c, "✕  Stop coach", 0xFF2A2A2A.toInt(), 0xFFFFB4B4.toInt()) { close() }))
             }
             Phase.TWEAKING -> {
                 if (!compact) t.addView(body(c, "Tap to change it — the big screen updates instantly.", false))
@@ -187,7 +188,8 @@ class Coach(private val ctx: Context, private val cfg: Config, private val host:
                     },
                     chip(c, "Reset tweaks") {
                         cfg.resetLayout(); Feedback.log(ctx, "reset_tweaks", step); host.rerender()
-                    }))
+                    },
+                    chip(c, "✕  Stop coach", 0xFF2A2A2A.toInt(), 0xFFFFB4B4.toInt()) { close() }))
             }
             Phase.DONE -> {
                 t.addView(text(c, "🎉  All 7 states signed off", 20f, 0xFF5FD38D.toInt(), bold = true))
@@ -235,13 +237,12 @@ class Coach(private val ctx: Context, private val cfg: Config, private val host:
     fun likings(): String = likings(cfg)
 
     private fun next() {
-        val nextStep = Posture.entries.drop(Posture.entries.indexOf(step) + 1).firstOrNull { !cfg.coachOk(it) }
-            ?: Posture.entries.firstOrNull { !cfg.coachOk(it) }
-        if (nextStep == null) {
+        val i = Posture.entries.indexOf(step) + 1
+        if (i >= Posture.entries.size) {
             phase = Phase.DONE
             Feedback.log(ctx, "coach_done", null, "likings" to likings())
         } else {
-            step = nextStep
+            step = Posture.entries[i]
             phase = if (host.currentPosture() == step) Phase.RATING else Phase.WAITING
         }
         build()
