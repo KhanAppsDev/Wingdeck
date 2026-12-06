@@ -1,4 +1,4 @@
 {
-  "version": 9,
-  "notes": "New Nova-style home (wallpaper, app icons, dock, swipe-up drawer with search, long-press to pin). Coach now puts its controls on the small screen when the phone is open."
+  "version": 10,
+  "notes": "Small screen fixed (coach controls + deck now draw there, and the deck stays over other apps). Coach always starts at step 1 and has a Stop button. New Settings screen on the phone."
 }

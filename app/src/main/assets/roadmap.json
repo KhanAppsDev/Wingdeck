@@ -12,7 +12,9 @@
         {"title": "Button window + Get updates on the PC", "status": "done"},
         {"title": "On-phone Coach and project progress", "status": "done"},
         {"title": "Coach uses both screens (controls on the small screen)", "status": "done"},
-        {"title": "Nova-style home: wallpaper, icons, dock, swipe-up drawer, search, pinning", "status": "done"}
+        {"title": "Nova-style home: wallpaper, icons, dock, swipe-up drawer, search, pinning", "status": "done"},
+        {"title": "Settings screen on the phone (look, small screen, angles, notes for Claude)", "status": "done"},
+        {"title": "Every version is compiled automatically before it reaches you", "status": "done"}
       ]
     },
     {
@@ -26,7 +28,7 @@
     {
       "name": "Launcher v2",
       "items": [
-        {"title": "Small-screen deck as an overlay (works over other apps)", "status": "later"},
+        {"title": "Small-screen deck as an overlay (works over other apps)", "status": "done"},
         {"title": "Media controls for any app (YouTube, Spotify…)", "status": "later"},
         {"title": "Quick replies from notifications", "status": "later"},
         {"title": "Per-app posture profiles", "status": "later"},
